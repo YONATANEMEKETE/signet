@@ -19,7 +19,6 @@ then fix this file in the same commit.
 | `Color Scheme - Harvest` | The 8 core color roles (see §2), plus success/danger pairs in the variables |
 | `Type Specimen - Harvest` | The bilingual type system: Latin + Ge'ez faces, sizes, line heights (§3) |
 | `Surfaces & Radius - Harvest` | The corner-radius lane `0 / 2 / 4 / 8 / 16 / 999` and control specs (§4) |
-| `Logo - Wave Concepts` | Logo exploration restarted 2026-12-10 from a rounded-wave reference: six soft-ribbon variants V1–V6, unsettled (§9) |
 
 There are no reusable components in the `.pen` file yet. Everything in §6 is
 drawn per-board, not yet componentized.
@@ -264,11 +263,10 @@ canonical rule.
 Deliberately out of scope for this file — the tokens above are the
 constraints these will be built under:
 
-- Logo / wordmark — **restarted 2026-12-10:** all previous logo directions
-  wiped. New exploration on the `Logo - Wave Concepts` board (soft rounded
-  wave language). Pick one, then finalize: marketing-header lockup (icon +
-  wordmark), dashboard logo-only variant, favicon cut, exported variants.
-  Master file lands in `design/logo/` once picked
+- Logo / wordmark — not yet designed. All previous logo explorations were
+  wiped 2026-12-10; nothing is picked and no master file exists yet. When
+  restarted: finalize marketing-header lockup (icon + wordmark), dashboard
+  logo-only variant, favicon cut, exported variants
 - App icon
 - Favicon set
 - OG image
@@ -286,5 +284,4 @@ grounds; dark-mode grounds (see §8.3).
 | `design/DESIGN.md` | This file |
 | `design/Habesha_Serif_Distort_*.ttf` | Habesha Serif (Ge'ez display) as used in the specimen |
 | `design/Waldba_Wookianos_Regular_*.ttf` | Waldba Wookianos (Ge'ez UI, Pen label "Weldba") as used in the specimen |
-| `design/logo/` | Logo work — master SVG lands here once a direction is picked |
 | `design/refs/` | Reference material (currently empty) |
