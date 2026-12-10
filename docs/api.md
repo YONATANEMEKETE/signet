@@ -10,6 +10,7 @@ Status: proposed. This is the wire contract for `https://api.signet.yonatanem.co
 - IDs are opaque and prefixed: `evt_`, `dlv_`, `ep_`, `req_`.
 - Timestamps are RFC 3339 UTC with milliseconds, for example `2026-12-10T09:30:00.000Z`.
 - Every response includes `X-Request-Id`; errors repeat it in the body.
+- Localization: send `Accept-Language: en` or `am`. Human-readable text follows it; `code`, field names, IDs, statuses, and payloads never do. Every response sets `Content-Language`, and errors set `Vary: Accept-Language`. Unsupported languages fall back to `en`.
 - Additive changes stay in `/v1`. Breaking changes become `/v2`. Deprecated fields are announced with `Deprecation` and `Sunset` headers.
 - The public API is server-to-server. It does not use cookies or CORS. The dashboard API is a separate, session-authenticated surface.
 - The API may be asleep. The first request after an idle period can take about a minute; clients should allow up to 120 seconds and retry safely with an `Idempotency-Key`.
@@ -68,6 +69,23 @@ A Delivery is one Event × one subscribed Endpoint. Replay counts as a new Deliv
 | 503 | `unavailable` | A dependency is unavailable. Retry with backoff. |
 
 A `422` includes field-level `details`. A `429 rate_limited` or `delivery_quota_exceeded` includes `Retry-After` in seconds; quota errors that require freeing capacity may omit it. All `5xx` responses are safe to retry; use `Idempotency-Key` for `POST /v1/events`.
+
+Only prose follows `Accept-Language`. With `Accept-Language: am`, the same error reads:
+
+```json
+{
+  "error": {
+    "code": "invalid_request",
+    "message": "የጥያቄው አካል ትክክል አይደለም።",
+    "details": [
+      { "field": "type", "message": "ከ ^[a-z0-9]+(?:[._-][a-z0-9]+)*$ ጋር መዛመድ አለበት።" }
+    ],
+    "request_id": "req_..."
+  }
+}
+```
+
+`code` and `field` stay in English so client logic never depends on the locale. The dashboard sends its active UI locale, so API messages match the screen.
 
 ## Idempotency
 
@@ -349,6 +367,8 @@ A Delivery resource:
 
 `outcome` is `succeeded`, `retryable_failure`, or `permanent_failure`. `response_status` is `null` for network errors, timeouts, and blocked targets. `response_body` is truncated to 2 KB.
 
+`error_code` is a stable value such as `timeout`, `dns_failure`, `connection_refused`, `tls_error`, `blocked_ssrf`, or `invalid_url`. `error_message` is English and meant for logs; the dashboard renders the localized sentence from the code. Neither field follows `Accept-Language`.
+
 ### Replay a Delivery
 
 ```http
@@ -425,7 +445,10 @@ The preferred package name is `@signet/sdk`; `signet-webhooks` is the fallback i
 ```ts
 import { Signet } from "@signet/sdk";
 
-const signet = new Signet({ apiKey: process.env.SIGNET_API_KEY! });
+const signet = new Signet({
+  apiKey: process.env.SIGNET_API_KEY!,
+  locale: "am", // optional; "en" by default
+});
 
 await signet.events.send(
   { type: "invoice.paid", payload: { invoice_id: "inv_123" } },
@@ -441,6 +464,8 @@ await signet.deliveries.replay("dlv_...");
 const usage = await signet.usage.get();
 ```
 
+`locale` is sent as `Accept-Language` and only affects error messages. SDK errors expose `code`, `message`, `requestId`, and `details`; `code` is always English.
+
 Signature verification is a separate entry point so server code does not import the client:
 
 ```ts
@@ -455,4 +480,4 @@ const valid = await verifySignature({
 
 ## OpenAPI
 
-`GET /openapi.json` returns the OpenAPI schema. `GET /docs` serves a read-only API reference. The schema is generated from the NestJS DTOs, and the SDK types are generated from it so the contract cannot drift silently.
+`GET /openapi.json` returns the OpenAPI schema. `GET /docs` serves a read-only API reference. The schema is generated from the NestJS DTOs, and the SDK types are generated from it so the contract cannot drift silently. In v1 the schema and `/docs` are English only; the bilingual integration guide lives on the landing.

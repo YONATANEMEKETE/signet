@@ -77,3 +77,11 @@ _Avoid_: Billing period, quota window
 **Maintenance run**:
 The scheduled job that prunes expired Events, enforces storage caps, and resets the Demo workspace.
 _Avoid_: Cleanup, cron, nightly job
+
+**Locale**:
+One of the languages Signet presents, `en` or `am`. It is chosen per surface and never stored on the User.
+_Avoid_: Language setting, translation, region
+
+**Message catalog**:
+The typed set of user-facing strings for one surface in one Locale. English is the source of truth; Amharic is checked against it.
+_Avoid_: Translation file, strings file, i18n bundle
