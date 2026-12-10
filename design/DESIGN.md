@@ -95,10 +95,9 @@ CSS equivalents (for implementation; names follow the Pen variables):
   `$primary` as body text — use `$primary-text` (darker, passes AA).
 - **`$secondary` (ochre) is for dark backgrounds only.** On `$paper`/`$surface`
   it does not carry text.
-- **Never bind raw `#000000` / `#FFFFFF`** for surfaces or text — use
-  `$ink` / `$surface` / `$paper`. (The Color Scheme board itself uses raw hex
-  and off-token board fills; that is specimen-board styling, not product UI —
-  see §8.)
+- **Never bind raw hex** for surfaces, strokes, or text — every rendered
+  color resolves to a `$variable`. (All three boards were tokenized in the
+  2026-12-10 cleanup; re-audits must keep returning zero raw hex.)
 
 ### 2.3 Contrast (WCAG AA, computed 2026-12-10)
 
@@ -137,12 +136,13 @@ Notes:
   decision; the requirement is the fallback behavior.
 - Some specimen nodes spell the UI face `weldba` (lowercase) instead of
   `$font-ethiopic-ui` — treat `$font-ethiopic-ui` / **Weldba** as canonical.
-- **Licenses — open, blocking for production:** Habesha Serif's license is
-  recorded as *Unknown* in `design/Habesha_Serif_LICENSE.txt` (Font.et,
-  designer Behailu Berento) and must be cleared with the designer before
-  production use. No license file is in the repo yet for Weldba
-  (`design/Waldba_Wookianos_Regular_*.ttf`) — verify before shipping.
-  DM Sans, DM Mono, and Rubik Mono One are open-license Google Fonts.
+- **Licenses:** full register in [`FONT-LICENSES.md`](./FONT-LICENSES.md).
+  DM Sans / DM Mono / Rubik Mono One are SIL OFL Google Fonts. Waldba
+  Wookianos (the Pen's "Weldba") is SIL OFL 1.1 — `Waldba_Wookianos_OFL.txt`
+  ships with it. **Habesha Serif Distort has no license granted** (free
+  download only, designer Behailu Berento / TypeHabesha): prototyping in
+  the `.pen` only, production embedding blocked until written permission —
+  see FONT-LICENSES.md for the handling decision and contact template.
 
 ### 3.2 Type scale (bilingual)
 
@@ -247,16 +247,19 @@ Recorded so the next person doesn't have to rediscover them. Fix in the
 `.pen` when next touching those boards; this file already states the
 canonical rule.
 
-1. **Button radius drift.** `Surfaces & Radius` settles buttons at `4px`, but
-   `Type Specimen` draws its buttons/event block at `8px` (accent strip `10px`)
-   and `Color Scheme` draws its example buttons at `6px`. Canonical: **4px
-   buttons, 8px cards** (§4).
-2. **Specimen-board styling is not product styling.** `Color Scheme` uses raw
-   hex fills and IBM Plex Mono/Sans + Fraunces for board typography. Those
-   faces/values are board dressing only — product tokens are §2–§3.
-3. **Habesha Serif license unverified** — "Unknown License", check with the
-   designer (see §3.1). **Weldba license not yet in repo.** Both block
-   production embedding.
+1. ~~**Button radius drift.**~~ **Resolved 2026-12-10:** all boards now use
+   the §4 lane exclusively (buttons `4px`, cards `8px`, pills `999`); re-audit
+   returns only `2/4/8/16/999`.
+2. ~~**Specimen-board styling is not product styling.**~~ **Resolved
+   2026-12-10:** the Color Scheme board's raw hex and IBM Plex/Fraunces board
+   type are gone — every fill/stroke is a `$variable` and every text node uses
+   a `$font-*` variable. Zero raw hex on re-audit.
+3. **Habesha Serif license: none granted.** Free download ≠ license (see
+   FONT-LICENSES.md). The TTF is untracked in git and restricted to internal
+   prototyping; production embedding of the Ge'ez display role is blocked
+   until written permission from Behailu Berento / TypeHabesha is filed in
+   `design/`. **Weldba/Waldba Wookianos is resolved:** SIL OFL 1.1, license
+   text in `design/Waldba_Wookianos_OFL.txt`.
 4. **No dark mode.** All variables are single-valued; there is no `mode`
    theme axis in the `.pen` yet. Branding work (§9) must decide whether
    Harvest gets a dark variant before any dark asset is produced — do not
@@ -285,6 +288,7 @@ grounds; dark-mode grounds (see §8.4).
 | --- | --- |
 | `design/signet.pen` | Source of truth — Pen variables + the three Harvest boards |
 | `design/DESIGN.md` | This file |
-| `design/Habesha_Serif_Distort_*.ttf` + `Habesha_Serif_LICENSE.txt` | Ge'ez display face as used in the specimen (license open — §8.3) |
-| `design/Waldba_Wookianos_Regular_*.ttf` | Weldba (Ge'ez UI) as used in the specimen (license open — §8.3) |
+| `design/Habesha_Serif_Distort_*.ttf` (local only, gitignored) + `Habesha_Serif_LICENSE.txt` | Ge'ez display face as used in the specimen — **no license granted**, prototyping only (FONT-LICENSES.md) |
+| `design/Waldba_Wookianos_Regular_*.ttf` + `Waldba_Wookianos_OFL.txt` | Waldba Wookianos (Ge'ez UI, Pen label "Weldba") — SIL OFL 1.1 |
+| `design/FONT-LICENSES.md` | License register + Habesha handling decision and permission-request template |
 | `design/refs/` | Reference material (currently empty) |
