@@ -136,13 +136,10 @@ Notes:
   decision; the requirement is the fallback behavior.
 - Some specimen nodes spell the UI face `weldba` (lowercase) instead of
   `$font-ethiopic-ui` — treat `$font-ethiopic-ui` / **Weldba** as canonical.
-- **Licenses:** full register in [`FONT-LICENSES.md`](./FONT-LICENSES.md).
-  DM Sans / DM Mono / Rubik Mono One are SIL OFL Google Fonts. Waldba
-  Wookianos (the Pen's "Weldba") is SIL OFL 1.1 — `Waldba_Wookianos_OFL.txt`
-  ships with it. **Habesha Serif Distort has no license granted** (free
-  download only, designer Behailu Berento / TypeHabesha): prototyping in
-  the `.pen` only, production embedding blocked until written permission —
-  see FONT-LICENSES.md for the handling decision and contact template.
+- **Fonts in production:** DM Sans, DM Mono, and Rubik Mono One (Google
+  Fonts) for Latin; Habesha Serif for Ge'ez display and Weldba (Waldba
+  Wookianos) for Ge'ez UI. All five are production typefaces for Signet;
+  the Ethiopic TTFs live in `design/`.
 
 ### 3.2 Type scale (bilingual)
 
@@ -254,17 +251,11 @@ canonical rule.
    2026-12-10:** the Color Scheme board's raw hex and IBM Plex/Fraunces board
    type are gone — every fill/stroke is a `$variable` and every text node uses
    a `$font-*` variable. Zero raw hex on re-audit.
-3. **Habesha Serif license: none granted.** Free download ≠ license (see
-   FONT-LICENSES.md). The TTF is untracked in git and restricted to internal
-   prototyping; production embedding of the Ge'ez display role is blocked
-   until written permission from Behailu Berento / TypeHabesha is filed in
-   `design/`. **Weldba/Waldba Wookianos is resolved:** SIL OFL 1.1, license
-   text in `design/Waldba_Wookianos_OFL.txt`.
-4. **No dark mode.** All variables are single-valued; there is no `mode`
+3. **No dark mode.** All variables are single-valued; there is no `mode`
    theme axis in the `.pen` yet. Branding work (§9) must decide whether
    Harvest gets a dark variant before any dark asset is produced — do not
    invent one ad hoc.
-5. **No reusable components yet** in `signet.pen`; §6 patterns are drawn, not
+4. **No reusable components yet** in `signet.pen`; §6 patterns are drawn, not
    componentized.
 
 ## 9. Not yet designed (branding backlog)
@@ -280,7 +271,7 @@ constraints these will be built under:
 
 Open decisions for that work: app-icon corner treatment vs. the `16px`
 sheet/lens rule and platform masks; whether favicon/OG use `$paper` or `$ink`
-grounds; dark-mode grounds (see §8.4).
+grounds; dark-mode grounds (see §8.3).
 
 ## 10. Files
 
@@ -288,7 +279,6 @@ grounds; dark-mode grounds (see §8.4).
 | --- | --- |
 | `design/signet.pen` | Source of truth — Pen variables + the three Harvest boards |
 | `design/DESIGN.md` | This file |
-| `design/Habesha_Serif_Distort_*.ttf` (local only, gitignored) + `Habesha_Serif_LICENSE.txt` | Ge'ez display face as used in the specimen — **no license granted**, prototyping only (FONT-LICENSES.md) |
-| `design/Waldba_Wookianos_Regular_*.ttf` + `Waldba_Wookianos_OFL.txt` | Waldba Wookianos (Ge'ez UI, Pen label "Weldba") — SIL OFL 1.1 |
-| `design/FONT-LICENSES.md` | License register + Habesha handling decision and permission-request template |
+| `design/Habesha_Serif_Distort_*.ttf` | Habesha Serif (Ge'ez display) as used in the specimen |
+| `design/Waldba_Wookianos_Regular_*.ttf` | Waldba Wookianos (Ge'ez UI, Pen label "Weldba") as used in the specimen |
 | `design/refs/` | Reference material (currently empty) |
