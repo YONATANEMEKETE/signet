@@ -1,0 +1,3708 @@
+{
+  "version": "2.21",
+  "children": [
+    {
+      "type": "frame",
+      "id": "r4Douw",
+      "x": -1921,
+      "y": -3499,
+      "name": "Color Scheme - Harvest",
+      "clip": true,
+      "width": 560,
+      "height": 352,
+      "fill": "#FAFAF7",
+      "cornerRadius": 16,
+      "stroke": "#E8E6DF",
+      "strokeWidth": 1,
+      "layout": "vertical",
+      "gap": 14,
+      "padding": 24,
+      "children": [
+        {
+          "type": "frame",
+          "id": "mu9tm",
+          "name": "Header",
+          "width": "fill_container",
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "H0N3zG",
+              "name": "Title",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 2,
+                  "id": "q0Rhe",
+                  "name": "Accent Bar",
+                  "fill": "#A95A28",
+                  "width": 3,
+                  "height": 32
+                },
+                {
+                  "type": "frame",
+                  "id": "JlV5V",
+                  "name": "Title Text",
+                  "layout": "vertical",
+                  "gap": 1,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Ii1RQ",
+                      "name": "Palette Number",
+                      "fill": "#7D6A5B",
+                      "content": "COLOR SCHEME",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 8,
+                      "fontWeight": "500",
+                      "letterSpacing": 1.2
+                    },
+                    {
+                      "type": "text",
+                      "id": "FRVM4",
+                      "name": "Palette Name",
+                      "fill": "#1A1410",
+                      "content": "Harvest",
+                      "lineHeight": 1.1,
+                      "fontFamily": "Fraunces",
+                      "fontSize": 22,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "bxHem",
+          "name": "Swatches",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 10,
+          "children": [
+            {
+              "type": "frame",
+              "id": "d1Rr2",
+              "name": "Swatch Row 1",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "FeZU0",
+                  "name": "PAPER Swatch",
+                  "width": 122,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 6,
+                      "id": "YggSH",
+                      "name": "PAPER Color",
+                      "fill": "#FFEFE8",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "#00000012",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ptsm4",
+                      "name": "Labels",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "MRVkt",
+                          "name": "Role",
+                          "fill": "#7D6A5B",
+                          "content": "PAPER",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.6
+                        },
+                        {
+                          "type": "text",
+                          "id": "RnmCE",
+                          "name": "Hex",
+                          "fill": "#1A1410",
+                          "content": "#FFEFE8",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZgezL",
+                  "name": "SURFACE Swatch",
+                  "width": 122,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 6,
+                      "id": "sSmtr",
+                      "name": "SURFACE Color",
+                      "fill": "#FFF8F2",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "#00000012",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pYopY",
+                      "name": "Labels",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "PpJ3V",
+                          "name": "Role",
+                          "fill": "#7D6A5B",
+                          "content": "SURFACE",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.6
+                        },
+                        {
+                          "type": "text",
+                          "id": "QWIRc",
+                          "name": "Hex",
+                          "fill": "#1A1410",
+                          "content": "#FFF8F2",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fMi3W",
+                  "name": "INK Swatch",
+                  "width": 122,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 6,
+                      "id": "H3y98",
+                      "name": "INK Color",
+                      "fill": "#1A1410",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "#00000012",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Q4Kun4",
+                      "name": "Labels",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QtaBX",
+                          "name": "Role",
+                          "fill": "#7D6A5B",
+                          "content": "INK",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.6
+                        },
+                        {
+                          "type": "text",
+                          "id": "P7Xzd0",
+                          "name": "Hex",
+                          "fill": "#1A1410",
+                          "content": "#1A1410",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "u2Fsac",
+                  "name": "MUTED Swatch",
+                  "width": 122,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 6,
+                      "id": "tKmRQ",
+                      "name": "MUTED Color",
+                      "fill": "#7D6A5B",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "#00000012",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xpSOI",
+                      "name": "Labels",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "d0VQh",
+                          "name": "Role",
+                          "fill": "#7D6A5B",
+                          "content": "MUTED",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.6
+                        },
+                        {
+                          "type": "text",
+                          "id": "sbbca",
+                          "name": "Hex",
+                          "fill": "#1A1410",
+                          "content": "#7D6A5B",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "EMTlH",
+              "name": "Swatch Row 2",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "R1Xtec",
+                  "name": "LINE Swatch",
+                  "width": 122,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 6,
+                      "id": "apLMU",
+                      "name": "LINE Color",
+                      "fill": "#E7D6C9",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "#00000012",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DFB85",
+                      "name": "Labels",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "nNj5a",
+                          "name": "Role",
+                          "fill": "#7D6A5B",
+                          "content": "LINE",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.6
+                        },
+                        {
+                          "type": "text",
+                          "id": "hXNML",
+                          "name": "Hex",
+                          "fill": "#1A1410",
+                          "content": "#E7D6C9",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "L4s58W",
+                  "name": "PRIMARY Swatch",
+                  "width": 122,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 6,
+                      "id": "Lvnup",
+                      "name": "PRIMARY Color",
+                      "fill": "#A95A28",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "#00000012",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "I0ZGL",
+                      "name": "Labels",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Z7oxq1",
+                          "name": "Role",
+                          "fill": "#7D6A5B",
+                          "content": "PRIMARY",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.6
+                        },
+                        {
+                          "type": "text",
+                          "id": "Ea3Kv",
+                          "name": "Hex",
+                          "fill": "#1A1410",
+                          "content": "#A95A28",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "OoKcb",
+                  "name": "SECONDARY Swatch",
+                  "width": 122,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 6,
+                      "id": "u7Dftz",
+                      "name": "SECONDARY Color",
+                      "fill": "#DAA260",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "#00000012",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "B69qYB",
+                      "name": "Labels",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "OMcuo",
+                          "name": "Role",
+                          "fill": "#7D6A5B",
+                          "content": "SECONDARY",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.6
+                        },
+                        {
+                          "type": "text",
+                          "id": "wmUlS",
+                          "name": "Hex",
+                          "fill": "#1A1410",
+                          "content": "#DAA260",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "hHibx",
+                  "name": "ACCENT Swatch",
+                  "width": 122,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 6,
+                      "id": "i4AVHk",
+                      "name": "ACCENT Color",
+                      "fill": "#F0DDD1",
+                      "width": "fill_container",
+                      "height": 48,
+                      "stroke": "#00000012",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "E3Iv79",
+                      "name": "Labels",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "L207S",
+                          "name": "Role",
+                          "fill": "#7D6A5B",
+                          "content": "ACCENT",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.6
+                        },
+                        {
+                          "type": "text",
+                          "id": "V5N4K",
+                          "name": "Hex",
+                          "fill": "#1A1410",
+                          "content": "#F0DDD1",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 7.5
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "nrc4o",
+          "name": "In Use",
+          "width": "fill_container",
+          "fill": "#FFEFE8",
+          "cornerRadius": 10,
+          "stroke": "#E7D6C9",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 10,
+          "padding": 14,
+          "children": [
+            {
+              "type": "frame",
+              "id": "QhrGL",
+              "name": "Use Row 1",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "VhAMR",
+                  "name": "Delivery Meta",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "oqmYH",
+                      "name": "Delivery Title",
+                      "fill": "#1A1410",
+                      "content": "Delivery",
+                      "fontFamily": "IBM Plex Sans",
+                      "fontSize": 11,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "vXGU7",
+                      "name": "Delivery ID",
+                      "fill": "#7D6A5B",
+                      "content": "dlv_8f3a · orders-api",
+                      "fontFamily": "IBM Plex Mono",
+                      "fontSize": 8,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Qd0oT",
+                  "name": "Actions",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "tfGvM",
+                      "name": "Secondary Button",
+                      "cornerRadius": 6,
+                      "stroke": "#E7D6C9",
+                      "strokeWidth": 1,
+                      "padding": [
+                        7,
+                        10
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "H2oDiQ",
+                          "name": "Label",
+                          "fill": "#1A1410",
+                          "content": "View",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 9.5,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xPcG7",
+                      "name": "Primary Button",
+                      "fill": "#A95A28",
+                      "cornerRadius": 6,
+                      "padding": [
+                        7,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "S4tpS",
+                          "name": "Label",
+                          "fill": "#FFF8F2",
+                          "content": "Replay",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 9.5,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "TVZ2f",
+              "name": "Use Row 2",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "GguGw",
+                  "name": "Pills",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "LokwN",
+                      "name": "Pending Pill",
+                      "fill": "#FFF8F2",
+                      "cornerRadius": 999,
+                      "stroke": "#E7D6C9",
+                      "strokeWidth": 1,
+                      "gap": 4,
+                      "padding": [
+                        3,
+                        7
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "cjHr7",
+                          "name": "Dot",
+                          "fill": "#7D6A5B",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "text",
+                          "id": "COS92",
+                          "name": "Label",
+                          "fill": "#7D6A5B",
+                          "content": "Pending",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 8,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VRMFw",
+                      "name": "In progress Pill",
+                      "fill": "#F0DDD1",
+                      "cornerRadius": 999,
+                      "gap": 4,
+                      "padding": [
+                        3,
+                        7
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "TXkTl",
+                          "name": "Dot",
+                          "fill": "#A95A28",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "text",
+                          "id": "K020M",
+                          "name": "Label",
+                          "fill": "#1A1410",
+                          "content": "In progress",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 8,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GpHD2",
+                      "name": "Dead letter Pill",
+                      "fill": "#1A1410",
+                      "cornerRadius": 999,
+                      "gap": 4,
+                      "padding": [
+                        3,
+                        7
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "fh5tB",
+                          "name": "Dot",
+                          "fill": "#FFEFE8",
+                          "width": 4,
+                          "height": 4
+                        },
+                        {
+                          "type": "text",
+                          "id": "q2sHv",
+                          "name": "Label",
+                          "fill": "#FFEFE8",
+                          "content": "Dead letter",
+                          "fontFamily": "IBM Plex Sans",
+                          "fontSize": 8,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "qyvZh",
+                  "name": "Amharic",
+                  "fill": "#7D6A5B",
+                  "textGrowth": "fixed-width",
+                  "width": 210,
+                  "content": "እያንዳንዱ ማሳወቂያ ይደርሳል።",
+                  "textAlign": "right",
+                  "fontFamily": "$font-ethiopic-ui",
+                  "fontSize": 11.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "KNtNO",
+          "name": "Footer",
+          "width": "fill_container",
+          "gap": 16,
+          "justifyContent": "space_between",
+          "alignItems": "end",
+          "children": [
+            {
+              "type": "text",
+              "id": "lkRuf",
+              "name": "Description",
+              "fill": "#7D6A5B",
+              "textGrowth": "fixed-width",
+              "width": 360,
+              "content": "Blush cream, terracotta, and ochre. Earthy, editorial, grounded.",
+              "lineHeight": 1.4,
+              "fontFamily": "IBM Plex Sans",
+              "fontSize": 9.5,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "DVIGS",
+              "name": "System",
+              "fill": "#7D6A5B",
+              "content": "SIGNET / COLOR STUDY",
+              "textAlign": "right",
+              "fontFamily": "IBM Plex Mono",
+              "fontSize": 7.5,
+              "fontWeight": "normal",
+              "letterSpacing": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "u7nyj",
+      "x": -1241,
+      "y": -3499,
+      "name": "Type Specimen - Harvest",
+      "context": "Bilingual type system: DM Sans for UI; Rubik Mono One for accents; DM Mono for machine data; Habesha Serif for Ge'ez display; Weldba for Ge'ez UI. Habesha license unverified.",
+      "width": 1120,
+      "fill": "$paper",
+      "layout": "vertical",
+      "gap": 40,
+      "padding": 56,
+      "children": [
+        {
+          "type": "frame",
+          "id": "t1k1Tz",
+          "name": "SpecimenHeader",
+          "width": "fill_container",
+          "fill": "$paper",
+          "layout": "vertical",
+          "gap": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "uPB0A",
+              "name": "EyebrowRow",
+              "gap": 10,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "qFuEA",
+                  "name": "EyebrowMark",
+                  "fill": "$primary",
+                  "width": 7,
+                  "height": 7
+                },
+                {
+                  "type": "text",
+                  "id": "DgZWR",
+                  "name": "Eyebrow",
+                  "fill": "$primary-text",
+                  "content": "TYPE SPECIMEN — HARVEST",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 11,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "SRYY5",
+              "name": "WordmarkRow",
+              "fill": "$paper",
+              "gap": 28,
+              "alignItems": "end",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "UFsg6",
+                  "name": "WordmarkLatin",
+                  "fill": "$ink",
+                  "content": "Signet",
+                  "fontFamily": "$font-display",
+                  "fontSize": 44,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "LauhF",
+                  "name": "WordmarkEthiopic",
+                  "fill": "$ink",
+                  "content": "ሲግኔት",
+                  "lineHeight": 1.25,
+                  "fontFamily": "$font-ethiopic",
+                  "fontSize": 44
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "L6Edms",
+              "name": "FontStackLine",
+              "fill": "$muted",
+              "content": "DM Sans · DM Mono · Rubik Mono One · Habesha Serif + Weldba",
+              "fontFamily": "$font-mono",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "TGEX7",
+          "name": "HeaderRule",
+          "fill": "$line",
+          "width": "fill_container",
+          "height": 1
+        },
+        {
+          "type": "frame",
+          "id": "C6CmP",
+          "name": "DisplayComparison",
+          "width": "fill_container",
+          "fill": "$paper",
+          "gap": 48,
+          "children": [
+            {
+              "type": "frame",
+              "id": "iI66C",
+              "name": "DisplayEnglish",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "SY6Lw",
+                  "name": "EnglishDisplayLabel",
+                  "fill": "$muted",
+                  "content": "DISPLAY / 48 · DM SANS 600",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 11,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "text",
+                  "id": "lOMZb",
+                  "name": "EnglishHeadline",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Every delivery,\non the record.",
+                  "lineHeight": 1.05,
+                  "fontFamily": "$font-sans",
+                  "fontSize": 48,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "nYO2P",
+                  "name": "EnglishBody",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 420,
+                  "content": "Replay any event. Inspect every attempt. Every payload kept.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$font-sans",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "NpKHA",
+              "name": "DisplayDivider",
+              "fill": "$line",
+              "width": 1,
+              "height": 260
+            },
+            {
+              "type": "frame",
+              "id": "SO78b",
+              "name": "DisplayEthiopic",
+              "width": "fill_container",
+              "fill": "$paper",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "HVahz",
+                  "name": "EthiopicDisplayLabel",
+                  "fill": "$muted",
+                  "content": "ርዕስ / 50 · ሐበሻ ሰሪፍ",
+                  "fontFamily": "$font-ethiopic-ui",
+                  "fontSize": 12
+                },
+                {
+                  "type": "text",
+                  "id": "B9mXtZ",
+                  "name": "EthiopicHeadline",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "እያንዳንዱ ማድረስ፣\nበመዝገብ ላይ።",
+                  "lineHeight": 1.4,
+                  "fontFamily": "$font-ethiopic",
+                  "fontSize": 50
+                },
+                {
+                  "type": "text",
+                  "id": "B9rhxl",
+                  "name": "EthiopicBody",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 420,
+                  "content": "ማንኛውንም ክስተት እንደገና ያጫውቱ። ሁሉንም ሙከራ ይመርምሩ።",
+                  "lineHeight": 1.55,
+                  "fontFamily": "$font-ethiopic-ui",
+                  "fontSize": 17
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "YcyrQ",
+          "name": "LineHeightNote",
+          "fill": "$muted",
+          "content": "Ge'ez runs taller: Habesha Serif display at 1.35–1.4; Weldba UI at 1.5–1.6; Latin 1.05–1.35.",
+          "fontFamily": "$font-mono",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "LzxUi",
+          "name": "TypeScaleSection",
+          "width": "fill_container",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "R4oJT",
+              "name": "TypeScaleLabelRow",
+              "width": "fill_container",
+              "gap": 12,
+              "padding": [
+                0,
+                0,
+                10,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "bP9zB",
+                  "name": "TypeScaleLabel",
+                  "fill": "$primary-text",
+                  "content": "TYPE SCALE / BILINGUAL",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 11,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "G4wUt1",
+                  "name": "TypeScaleRule",
+                  "fill": "$line",
+                  "width": "fill_container",
+                  "height": 1
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "wDEaP",
+              "name": "ScaleHeaderRow",
+              "width": "fill_container",
+              "gap": 24,
+              "padding": [
+                0,
+                0,
+                10,
+                0
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "jBKNw",
+                  "name": "ScaleHeaderRole",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 150,
+                  "content": "ROLE",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.7
+                },
+                {
+                  "type": "text",
+                  "id": "LUzga",
+                  "name": "ScaleHeaderEnglish",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "ENGLISH",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.7
+                },
+                {
+                  "type": "text",
+                  "id": "r3gGr",
+                  "name": "ScaleHeaderAmharic",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "አማርኛ",
+                  "fontFamily": "$font-ethiopic-ui",
+                  "fontSize": 10.5,
+                  "letterSpacing": 0.7
+                },
+                {
+                  "type": "text",
+                  "id": "fYYxL",
+                  "name": "ScaleHeaderSize",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 90,
+                  "content": "SIZE",
+                  "textAlign": "right",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.7
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "U6jWr",
+              "name": "ScaleRowDisplay",
+              "width": "fill_container",
+              "gap": 24,
+              "padding": [
+                16,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "r4QCp",
+                  "name": "ScaleRoleDisplay",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 150,
+                  "content": "DISPLAY",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.6
+                },
+                {
+                  "type": "text",
+                  "id": "xWZEw",
+                  "name": "ScaleEnglishDisplay",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Every delivery",
+                  "lineHeight": 1.2,
+                  "fontFamily": "$font-sans",
+                  "fontSize": 32,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "u34pli",
+                  "name": "ScaleAmharicDisplay",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "እያንዳንዱ ማድረስ",
+                  "lineHeight": 1.45,
+                  "fontFamily": "$font-ethiopic",
+                  "fontSize": 33
+                },
+                {
+                  "type": "text",
+                  "id": "R0wuDZ",
+                  "name": "ScaleSizeDisplay",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 90,
+                  "content": "32 / 33",
+                  "textAlign": "right",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "V9c8tH",
+              "name": "ScaleRuleDisplay",
+              "fill": "$line",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "lpjbb",
+              "name": "ScaleRowHeading",
+              "width": "fill_container",
+              "gap": 24,
+              "padding": [
+                16,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "tlHJ8",
+                  "name": "ScaleRoleHeading",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 150,
+                  "content": "HEADING",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.6
+                },
+                {
+                  "type": "text",
+                  "id": "k2eUS",
+                  "name": "ScaleEnglishHeading",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Delivery detail",
+                  "lineHeight": 1.2,
+                  "fontFamily": "$font-sans",
+                  "fontSize": 24,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "eZFK8",
+                  "name": "ScaleAmharicHeading",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "የማድረስ ዝርዝር",
+                  "lineHeight": 1.45,
+                  "fontFamily": "$font-ethiopic",
+                  "fontSize": 26
+                },
+                {
+                  "type": "text",
+                  "id": "zGmqt",
+                  "name": "ScaleSizeHeading",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 90,
+                  "content": "24 / 26",
+                  "textAlign": "right",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "IFxmi",
+              "name": "ScaleRuleHeading",
+              "fill": "$line",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "w3ZZeH",
+              "name": "ScaleRowBody",
+              "width": "fill_container",
+              "gap": 24,
+              "padding": [
+                16,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "iANvO",
+                  "name": "ScaleRoleBody",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 150,
+                  "content": "BODY",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.6
+                },
+                {
+                  "type": "text",
+                  "id": "F7UyUL",
+                  "name": "ScaleEnglishBody",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Inspect every attempt and payload.",
+                  "lineHeight": 1.2,
+                  "fontFamily": "$font-sans",
+                  "fontSize": 16
+                },
+                {
+                  "type": "text",
+                  "id": "qvPKt",
+                  "name": "ScaleAmharicBody",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "ሁሉንም ሙከራና ጭነት ይመርምሩ።",
+                  "lineHeight": 1.45,
+                  "fontFamily": "weldba",
+                  "fontSize": 17
+                },
+                {
+                  "type": "text",
+                  "id": "s2sKX",
+                  "name": "ScaleSizeBody",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 90,
+                  "content": "16 / 17",
+                  "textAlign": "right",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "hR8iw",
+              "name": "ScaleRuleBody",
+              "fill": "$line",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "hZFDH",
+              "name": "ScaleRowLabel",
+              "width": "fill_container",
+              "gap": 24,
+              "padding": [
+                16,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "IrNe5",
+                  "name": "ScaleRoleLabel",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 150,
+                  "content": "LABEL",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.6
+                },
+                {
+                  "type": "text",
+                  "id": "VKque",
+                  "name": "ScaleEnglishLabel",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "SIGNING SECRET",
+                  "lineHeight": 1.4,
+                  "fontFamily": "$font-sans",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "text",
+                  "id": "yysf0",
+                  "name": "ScaleAmharicLabel",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "የፊርማ ምስጢር",
+                  "lineHeight": 1.45,
+                  "fontFamily": "weldba",
+                  "fontSize": 13
+                },
+                {
+                  "type": "text",
+                  "id": "HR7Gz",
+                  "name": "ScaleSizeLabel",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 90,
+                  "content": "12 / 13",
+                  "textAlign": "right",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "U629Vj",
+              "name": "ScaleRuleLabel",
+              "fill": "$line",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "hNWBP",
+              "name": "ScaleRowMono",
+              "width": "fill_container",
+              "gap": 24,
+              "padding": [
+                16,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Y1K7io",
+                  "name": "ScaleRoleMono",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 150,
+                  "content": "MONO",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.6
+                },
+                {
+                  "type": "text",
+                  "id": "ctUPD",
+                  "name": "ScaleEnglishMono",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "evt_01J8XK4M2P9QZR",
+                  "lineHeight": 1.4,
+                  "fontFamily": "$font-mono",
+                  "fontSize": 13
+                },
+                {
+                  "type": "text",
+                  "id": "T3kIX",
+                  "name": "ScaleAmharicMono",
+                  "fill": "$ink",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "2026-12-10 · 200 OK · 128ms",
+                  "lineHeight": 1.45,
+                  "fontFamily": "$font-mono",
+                  "fontSize": 13
+                },
+                {
+                  "type": "text",
+                  "id": "JIHPx",
+                  "name": "ScaleSizeMono",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": 90,
+                  "content": "13 / 13",
+                  "textAlign": "right",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "jbmXw",
+              "name": "ScaleRuleMono",
+              "fill": "$line",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "uQaij",
+              "name": "ScaleRoleNote",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                12,
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "YOQp6",
+                  "name": "ScaleRoleNoteText",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "GE'EZ ROLES — HABESHA SERIF FOR DISPLAY, WELDBA FOR BODY AND LABELS.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "wMWt3",
+          "name": "AccentStrip",
+          "width": "fill_container",
+          "fill": "$ink",
+          "cornerRadius": 10,
+          "padding": [
+            22,
+            28
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "oN48J",
+              "name": "AccentText",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "T9WNV",
+                  "name": "AccentLabel",
+                  "fill": "$secondary",
+                  "content": "RUBIK MONO ONE / ACCENT ONLY",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 10.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 0.9
+                },
+                {
+                  "type": "text",
+                  "id": "hFB62",
+                  "name": "AccentPhrase",
+                  "fill": "$paper",
+                  "content": "REPLAY · INSPECT · RETRY",
+                  "fontFamily": "$font-display",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n5fDi",
+              "name": "AccentNumeral",
+              "fill": "$secondary",
+              "content": "200",
+              "fontFamily": "$font-display",
+              "fontSize": 56,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "B9XNkt",
+          "name": "ComponentsSection",
+          "width": "fill_container",
+          "fill": "$paper",
+          "layout": "vertical",
+          "gap": 22,
+          "children": [
+            {
+              "type": "frame",
+              "id": "e0NB0o",
+              "name": "ComponentsLabelRow",
+              "width": "fill_container",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ldPED",
+                  "name": "ComponentsLabel",
+                  "fill": "$primary-text",
+                  "content": "IN USE / UI COMPONENTS",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 11,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "rectangle",
+                  "id": "zlu06",
+                  "name": "ComponentsRule",
+                  "fill": "$line",
+                  "width": "fill_container",
+                  "height": 1
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "PlHMd",
+              "name": "ComponentsRow",
+              "width": "fill_container",
+              "gap": 48,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "QTlKK",
+                  "name": "ActionColumn",
+                  "width": 300,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "afKKw",
+                      "name": "ActionLabelRow",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "HbOMg",
+                          "name": "ActionLabelRowLatin",
+                          "fill": "$muted",
+                          "content": "ACTION",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 10.5,
+                          "fontWeight": "normal",
+                          "letterSpacing": 0.8
+                        },
+                        {
+                          "type": "text",
+                          "id": "u3pj7N",
+                          "name": "ActionLabelEthiopic",
+                          "fill": "$muted",
+                          "content": "ድርጊት",
+                          "fontFamily": "$font-ethiopic-ui",
+                          "fontSize": 11
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yrqbs",
+                      "name": "PrimaryButton",
+                      "context": "Primary action; replays a delivery in the demo. Read-only elsewhere.",
+                      "fill": "$primary",
+                      "cornerRadius": 8,
+                      "padding": [
+                        13,
+                        22
+                      ],
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "hKxtq",
+                          "name": "PrimaryButtonLabel",
+                          "fill": "$surface",
+                          "content": "Replay delivery",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Mfsvr",
+                      "name": "SecondaryButton",
+                      "fill": "$surface",
+                      "cornerRadius": 8,
+                      "stroke": "$line",
+                      "strokeWidth": 1,
+                      "padding": [
+                        13,
+                        22
+                      ],
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "VA3sx",
+                          "name": "SecondaryButtonLabel",
+                          "fill": "$ink",
+                          "content": "Inspect payload",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "eELzr",
+                      "name": "ActionEthiopic",
+                      "fill": "$muted",
+                      "content": "ማድረስን እንደገና አጫውት",
+                      "fontFamily": "$font-ethiopic-ui",
+                      "fontSize": 13
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "mAFDs",
+                  "name": "StatusColumn",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "YEYQm",
+                      "name": "StatusLabelRow",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "WR6qW",
+                          "name": "StatusLabelRowLatin",
+                          "fill": "$muted",
+                          "content": "STATUS",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 10.5,
+                          "fontWeight": "normal",
+                          "letterSpacing": 0.8
+                        },
+                        {
+                          "type": "text",
+                          "id": "OKbfq",
+                          "name": "StatusLabelEthiopic",
+                          "fill": "$muted",
+                          "content": "ሁኔታ",
+                          "fontFamily": "$font-ethiopic-ui",
+                          "fontSize": 11
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JMYdM",
+                      "name": "StatusPillsEnglish",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "MlKY3",
+                          "name": "PillSucceeded",
+                          "context": "Status is never colour-only: dot plus text label.",
+                          "fill": "$success-soft",
+                          "cornerRadius": 100,
+                          "gap": 6,
+                          "padding": [
+                            6,
+                            10
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "VKNj9",
+                              "name": "DotSucceeded",
+                              "fill": "$success",
+                              "width": 6,
+                              "height": 6
+                            },
+                            {
+                              "type": "text",
+                              "id": "DYxtl",
+                              "name": "PillTextSucceeded",
+                              "fill": "$success",
+                              "content": "Succeeded",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "QJeia",
+                          "name": "PillRetrying",
+                          "context": "Status is never colour-only: dot plus text label.",
+                          "fill": "$accent",
+                          "cornerRadius": 100,
+                          "gap": 6,
+                          "padding": [
+                            6,
+                            10
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "GjgTZ",
+                              "name": "DotRetrying",
+                              "fill": "$primary",
+                              "width": 6,
+                              "height": 6
+                            },
+                            {
+                              "type": "text",
+                              "id": "yL56j",
+                              "name": "PillTextRetrying",
+                              "fill": "$primary-text",
+                              "content": "Retrying",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "kmaLO",
+                          "name": "PillFailed",
+                          "context": "Status is never colour-only: dot plus text label.",
+                          "fill": "$danger-soft",
+                          "cornerRadius": 100,
+                          "gap": 6,
+                          "padding": [
+                            6,
+                            10
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "U7BoiM",
+                              "name": "DotFailed",
+                              "fill": "$danger",
+                              "width": 6,
+                              "height": 6
+                            },
+                            {
+                              "type": "text",
+                              "id": "D1yN94",
+                              "name": "PillTextFailed",
+                              "fill": "$danger",
+                              "content": "Failed",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "J0sSf",
+                      "name": "StatusPillsEthiopic",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "GdNTB",
+                          "name": "PillAmharic",
+                          "fill": "$success-soft",
+                          "cornerRadius": 100,
+                          "gap": 6,
+                          "padding": [
+                            6,
+                            10
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "V4vJy",
+                              "name": "DotAmharic",
+                              "fill": "$success",
+                              "width": 6,
+                              "height": 6
+                            },
+                            {
+                              "type": "text",
+                              "id": "bYTSR",
+                              "name": "PillTextAmharic",
+                              "fill": "$success",
+                              "content": "ተሳክቷል",
+                              "fontFamily": "$font-ethiopic-ui",
+                              "fontSize": 13
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "MwQp2",
+                          "name": "PillAmharic",
+                          "fill": "$accent",
+                          "cornerRadius": 100,
+                          "gap": 6,
+                          "padding": [
+                            6,
+                            10
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "U2RV3",
+                              "name": "DotAmharic",
+                              "fill": "$primary",
+                              "width": 6,
+                              "height": 6
+                            },
+                            {
+                              "type": "text",
+                              "id": "W5n45X",
+                              "name": "PillTextAmharic",
+                              "fill": "$primary-text",
+                              "content": "በመድገም ላይ",
+                              "fontFamily": "$font-ethiopic-ui",
+                              "fontSize": 13
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "sLYXe",
+                          "name": "PillAmharic",
+                          "fill": "$danger-soft",
+                          "cornerRadius": 100,
+                          "gap": 6,
+                          "padding": [
+                            6,
+                            10
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "D4iSa8",
+                              "name": "DotAmharic",
+                              "fill": "$danger",
+                              "width": 6,
+                              "height": 6
+                            },
+                            {
+                              "type": "text",
+                              "id": "p1p2S",
+                              "name": "PillTextAmharic",
+                              "fill": "$danger",
+                              "content": "አልተሳካም",
+                              "fontFamily": "$font-ethiopic-ui",
+                              "fontSize": 13
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "g20oM",
+                      "name": "StatusNote",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Dot + label + colour. Ship a font stack so Ge'ez falls back inside mixed lines.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-mono",
+                      "fontSize": 10.5,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Ffm3Z",
+                  "name": "MachineDataColumn",
+                  "width": 280,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "VYQvY",
+                      "name": "MachineDataLabelRow",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "J3pwn",
+                          "name": "MachineDataLabelRowLatin",
+                          "fill": "$muted",
+                          "content": "MACHINE DATA",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 10.5,
+                          "fontWeight": "normal",
+                          "letterSpacing": 0.8
+                        },
+                        {
+                          "type": "text",
+                          "id": "y2uSJ7",
+                          "name": "MachineDataLabelEthiopic",
+                          "fill": "$muted",
+                          "content": "መረጃ",
+                          "fontFamily": "$font-ethiopic-ui",
+                          "fontSize": 11
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "MLzF4",
+                      "name": "EventIdBlock",
+                      "context": "Renders as a copyable event identifier; monospace with tabular numerals.",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "cornerRadius": 8,
+                      "stroke": "$line",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "oJkGw",
+                          "name": "EventId",
+                          "fill": "$ink",
+                          "content": "evt_01J8XK4M2P9QZR",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "I2gfAu",
+                          "name": "EventMeta",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "2026-12-10T14:32:07Z\n200 OK · 128ms · attempt 3/5",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font-mono",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "xYHZu",
+                      "name": "MachineDataNote",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "DM Mono only. Rubik Mono One is display, not data.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-mono",
+                      "fontSize": 10.5,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "GHoeG",
+          "name": "FooterRule",
+          "fill": "$line",
+          "width": "fill_container",
+          "height": 1
+        },
+        {
+          "type": "frame",
+          "id": "hseIu",
+          "name": "SpecimenFooter",
+          "width": "fill_container",
+          "gap": 48,
+          "children": [
+            {
+              "type": "text",
+              "id": "DSbYz",
+              "name": "DirectionNote",
+              "fill": "$muted",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "DIRECTION — DM Sans carries every UI surface. Rubik Mono One is a single-weight display face: wordmark, eyebrows, hero numerals. DM Mono carries IDs, timestamps and payloads. Habesha Serif carries Ge'ez display; its Distort cut is a poster face, too dense for tables. Weldba carries Ge'ez UI at 12–16px. Habesha's font.et license is unverified — clear it before production.",
+              "lineHeight": 1.65,
+              "fontFamily": "$font-mono",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "i4XXg",
+              "name": "DraftNote",
+              "fill": "$muted",
+              "textGrowth": "fixed-width",
+              "width": 240,
+              "content": "AMHARIC COPY IS A RENDERING SAMPLE, NOT FINAL PRODUCT COPY.",
+              "lineHeight": 1.6,
+              "fontFamily": "$font-mono",
+              "fontSize": 10.5,
+              "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "T7n4f",
+      "x": -41,
+      "y": -3499,
+      "name": "Surfaces & Radius - Harvest",
+      "context": "Radius system for Signet: sharp lane 0/2/4/8/16/999, applied to buttons, inputs, cards, tables, sheets and status pills.",
+      "width": 760,
+      "fill": "$paper",
+      "layout": "vertical",
+      "gap": 24,
+      "padding": 28,
+      "children": [
+        {
+          "type": "frame",
+          "id": "O6n3V",
+          "name": "BoardHeader",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "children": [
+            {
+              "type": "text",
+              "id": "KZ90e",
+              "name": "Eyebrow",
+              "fill": "$primary-text",
+              "content": "SURFACES / RADIUS",
+              "fontFamily": "$font-mono",
+              "fontSize": 10.5,
+              "fontWeight": "normal",
+              "letterSpacing": 1.2
+            },
+            {
+              "type": "text",
+              "id": "kBsuH",
+              "name": "Title",
+              "fill": "$ink",
+              "content": "Corners carry hierarchy.",
+              "lineHeight": 1.15,
+              "fontFamily": "$font-sans",
+              "fontSize": 34,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "qg30L",
+              "name": "TitleEthiopic",
+              "fill": "$muted",
+              "content": "ማዕዘኖች — 0 · 2 · 4 · 8 · 16 · 999",
+              "lineHeight": 1.55,
+              "fontFamily": "$font-ethiopic-ui",
+              "fontSize": 17,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "m01t6H",
+              "name": "Lede",
+              "fill": "$muted",
+              "textGrowth": "fixed-width",
+              "width": 520,
+              "content": "Sharp by default. Roundness is reserved for state, never for emphasis.",
+              "lineHeight": 1.5,
+              "fontFamily": "$font-sans",
+              "fontSize": 13.5,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "Cb4sM",
+          "name": "HeaderRule",
+          "fill": "$line",
+          "width": "fill_container",
+          "height": 1
+        },
+        {
+          "type": "frame",
+          "id": "djRxu",
+          "name": "ScaleSection",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "TyoiK",
+              "name": "Label 01 / RADIUS SCALE",
+              "width": "fill_container",
+              "gap": 10,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "VUWb5",
+                  "name": "LabelText",
+                  "fill": "$primary-text",
+                  "content": "01 / RADIUS SCALE",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 9.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "mK1um",
+                  "fill": "$line",
+                  "width": "fill_container",
+                  "height": 1
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yfx4e",
+              "name": "ScaleRow",
+              "width": "fill_container",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "k76f3t",
+                  "name": "Radius0",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "r8Q1pT",
+                      "name": "Tile0",
+                      "width": "fill_container",
+                      "height": 56,
+                      "fill": "$accent",
+                      "stroke": "$line",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "hAtN6",
+                      "name": "RadiusValue0",
+                      "fill": "$ink",
+                      "content": "0",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 10.5,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "cp9qx",
+                      "name": "RadiusUse0",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "tables, images",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "KJGaU",
+                  "name": "Radius2",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "KXPz8",
+                      "name": "Tile2",
+                      "width": "fill_container",
+                      "height": 56,
+                      "fill": "$accent",
+                      "cornerRadius": 2,
+                      "stroke": "$line",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "as1iT",
+                      "name": "RadiusValue2",
+                      "fill": "$ink",
+                      "content": "2",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 10.5,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "p3bHk",
+                      "name": "RadiusUse2",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "inputs, chips",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "cZHiI",
+                  "name": "Radius4",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ZeMim",
+                      "name": "Tile4",
+                      "width": "fill_container",
+                      "height": 56,
+                      "fill": "$accent",
+                      "cornerRadius": 4,
+                      "stroke": "$line",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "CBGrf",
+                      "name": "RadiusValue4",
+                      "fill": "$ink",
+                      "content": "4",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 10.5,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "w21mz",
+                      "name": "RadiusUse4",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "buttons, nav",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "B6hnH",
+                  "name": "Radius8",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "a88pw",
+                      "name": "Tile8",
+                      "width": "fill_container",
+                      "height": 56,
+                      "fill": "$accent",
+                      "cornerRadius": 8,
+                      "stroke": "$line",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "fJnci",
+                      "name": "RadiusValue8",
+                      "fill": "$ink",
+                      "content": "8",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 10.5,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "D7xyTe",
+                      "name": "RadiusUse8",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "cards, menus",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "i6ohIn",
+                  "name": "Radius16",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "cqjyo",
+                      "name": "Tile16",
+                      "width": "fill_container",
+                      "height": 56,
+                      "fill": "$accent",
+                      "cornerRadius": 16,
+                      "stroke": "$line",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "qA06Y",
+                      "name": "RadiusValue16",
+                      "fill": "$ink",
+                      "content": "16",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 10.5,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "L4oVr",
+                      "name": "RadiusUse16",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "sheets, lens",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Sz5vo",
+                  "name": "Radius999",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "vhTv9",
+                      "name": "Tile999",
+                      "width": "fill_container",
+                      "height": 56,
+                      "fill": "$accent",
+                      "cornerRadius": 999,
+                      "stroke": "$line",
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "w6oVZ",
+                      "name": "RadiusValue999",
+                      "fill": "$ink",
+                      "content": "999",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 10.5,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ukt0J",
+                      "name": "RadiusUse999",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "status, avatars",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ag6l9",
+          "name": "ControlsSection",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "ZFabc",
+              "name": "Label 02 / CONTROLS",
+              "width": "fill_container",
+              "gap": 10,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "A2zAq",
+                  "name": "LabelText",
+                  "fill": "$primary-text",
+                  "content": "02 / CONTROLS",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 9.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "dNnJq",
+                  "fill": "$line",
+                  "width": "fill_container",
+                  "height": 1
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "rpagV",
+              "name": "ButtonRow",
+              "width": "fill_container",
+              "gap": 10,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "y6cv52",
+                  "name": "PrimaryButton",
+                  "fill": "$primary",
+                  "cornerRadius": 4,
+                  "padding": [
+                    10,
+                    18
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "CFmF1",
+                      "fill": "$surface",
+                      "content": "Send test event",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 12.5,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "H1OpBB",
+                  "name": "SecondaryButton",
+                  "fill": "$surface",
+                  "cornerRadius": 4,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "padding": [
+                    10,
+                    18
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "FHL41",
+                      "fill": "$ink",
+                      "content": "View logs",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 12.5,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "NnyW0",
+                  "name": "GhostButton",
+                  "cornerRadius": 4,
+                  "padding": [
+                    10,
+                    6
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ELAjI",
+                      "fill": "$primary-text",
+                      "content": "Copy ID",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 12.5,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "kWxN0",
+                  "name": "ControlNote",
+                  "fill": "$muted",
+                  "content": "4px · 36–38px tall · 1px line",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 9,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "OkHue",
+          "name": "InputsSection",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "oGbqx",
+              "name": "Label 03 / INPUTS",
+              "width": "fill_container",
+              "gap": 10,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "y0Q9a",
+                  "name": "LabelText",
+                  "fill": "$primary-text",
+                  "content": "03 / INPUTS",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 9.5,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "sAvLh",
+                  "fill": "$line",
+                  "width": "fill_container",
+                  "height": 1
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Zo74l",
+              "name": "InputRow",
+              "width": "fill_container",
+              "gap": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "I9UBM",
+                  "name": "EndpointGroup",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "I46ia",
+                      "fill": "$muted",
+                      "content": "ENDPOINT URL",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "paNnG",
+                      "name": "EndpointField",
+                      "width": 330,
+                      "height": 38,
+                      "fill": "$surface",
+                      "cornerRadius": 2,
+                      "stroke": "$line",
+                      "strokeWidth": 1,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "YVhsL",
+                          "fill": "$ink",
+                          "content": "https://api.signet.et/v1/events",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 11.5,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uCxXm",
+                  "name": "RangeGroup",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "GBkir",
+                      "fill": "$muted",
+                      "content": "RANGE",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "uRu0K",
+                      "name": "RangeField",
+                      "width": 168,
+                      "height": 38,
+                      "fill": "$surface",
+                      "cornerRadius": 2,
+                      "stroke": "$line",
+                      "strokeWidth": 1,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "EZhyV",
+                          "fill": "$ink",
+                          "content": "Last 24 hours",
+                          "fontFamily": "$font-sans",
+                          "fontSize": 12.5,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "b2H0e3",
+                  "name": "MethodGroup",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "zlAeh",
+                      "fill": "$muted",
+                      "content": "METHOD",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YnYqJ",
+                      "name": "MethodRow",
+                      "height": 38,
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "cx4Fo",
+                          "fill": "$accent",
+                          "cornerRadius": 2,
+                          "padding": [
+                            4,
+                            9
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UAeWV",
+                              "fill": "$primary-text",
+                              "content": "POST",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 9.5,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "YbFdO",
+                          "fill": "$surface",
+                          "cornerRadius": 2,
+                          "stroke": "$line",
+                          "strokeWidth": 1,
+                          "padding": [
+                            4,
+                            9
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "zYoNz",
+                              "fill": "$muted",
+                              "content": "GET",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 9.5,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "i6jp5",
+              "name": "InputNote",
+              "fill": "$muted",
+              "content": "Fields, selects and chips stay at 2. Pills are never inputs.",
+              "fontFamily": "$font-mono",
+              "fontSize": 9,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "EYvG0",
+          "name": "CardTableRow",
+          "width": "fill_container",
+          "gap": 24,
+          "children": [
+            {
+              "type": "frame",
+              "id": "p3SOTO",
+              "name": "CardColumn",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "AwXtE",
+                  "name": "Label 04 / CARD",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "VvL3x",
+                      "name": "LabelText",
+                      "fill": "$primary-text",
+                      "content": "04 / CARD",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9.5,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "slcQs",
+                      "fill": "$line",
+                      "width": "fill_container",
+                      "height": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lbuWj",
+                  "name": "EventCard",
+                  "width": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 8,
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "B7OGGt",
+                      "name": "CardTop",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "RGuIP",
+                          "name": "CardEyebrow",
+                          "fill": "$primary-text",
+                          "content": "EVENT",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9,
+                          "fontWeight": "normal",
+                          "letterSpacing": 1
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Gac4p",
+                          "name": "DeliveredPill",
+                          "fill": "$success-soft",
+                          "cornerRadius": 100,
+                          "gap": 5,
+                          "padding": [
+                            4,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "Ce8iR",
+                              "fill": "$success",
+                              "width": 5,
+                              "height": 5
+                            },
+                            {
+                              "type": "text",
+                              "id": "vqABM",
+                              "fill": "$success",
+                              "content": "Delivered",
+                              "fontFamily": "$font-mono",
+                              "fontSize": 9,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "u56Xa",
+                      "name": "CardTitle",
+                      "fill": "$ink",
+                      "content": "order.created",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 17,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "L7LdEm",
+                      "name": "CardMeta",
+                      "fill": "$muted",
+                      "content": "POST /v1/events · 200 · 84 ms",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "I7cb3d",
+                      "fill": "$line",
+                      "width": "fill_container",
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "M91W3",
+                      "name": "CardBottom",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Vz8P8",
+                          "name": "CardId",
+                          "fill": "$muted",
+                          "content": "evt_01J8K2M4",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "X2Kyth",
+                          "name": "ReplayButton",
+                          "fill": "$paper",
+                          "cornerRadius": 4,
+                          "stroke": "$line",
+                          "strokeWidth": 1,
+                          "padding": [
+                            5,
+                            9
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LmPIf",
+                              "fill": "$ink",
+                              "content": "Replay",
+                              "fontFamily": "$font-sans",
+                              "fontSize": 10.5,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "u731W",
+                  "name": "CardNote",
+                  "fill": "$muted",
+                  "content": "8px · nested status keeps 999",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 9,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Ks7kx",
+              "name": "TableColumn",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "eHeLF",
+                  "name": "Label 05 / TABLE",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "v5UB9",
+                      "name": "LabelText",
+                      "fill": "$primary-text",
+                      "content": "05 / TABLE",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9.5,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "agUum",
+                      "fill": "$line",
+                      "width": "fill_container",
+                      "height": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "h8cgFF",
+                  "name": "MiniTable",
+                  "width": "fill_container",
+                  "fill": "$paper",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "W5hyn",
+                      "name": "TableHead",
+                      "width": "fill_container",
+                      "fill": "$accent",
+                      "padding": [
+                        8,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "OlR9F",
+                          "name": "ThEvent",
+                          "fill": "$primary-text",
+                          "textGrowth": "fixed-width",
+                          "width": 112,
+                          "content": "EVENT",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 8.5,
+                          "fontWeight": "normal",
+                          "letterSpacing": 0.8
+                        },
+                        {
+                          "type": "text",
+                          "id": "H0nQTv",
+                          "name": "ThRoute",
+                          "fill": "$primary-text",
+                          "textGrowth": "fixed-width",
+                          "width": 104,
+                          "content": "ROUTE",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 8.5,
+                          "fontWeight": "normal",
+                          "letterSpacing": 0.8
+                        },
+                        {
+                          "type": "text",
+                          "id": "X6Objm",
+                          "name": "ThStatus",
+                          "fill": "$primary-text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "STATUS",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 8.5,
+                          "fontWeight": "normal",
+                          "letterSpacing": 0.8
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rlOiH",
+                      "name": "TableRow",
+                      "width": "fill_container",
+                      "padding": [
+                        8,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "rNvLk",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": 112,
+                          "content": "evt_9F2A",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "E0W3jy",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": 104,
+                          "content": "/v1/events",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "t34Z7y",
+                          "fill": "$success",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "200",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "B9Sr9f",
+                      "fill": "$line",
+                      "width": "fill_container",
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "R0uNpW",
+                      "name": "TableRow",
+                      "width": "fill_container",
+                      "padding": [
+                        8,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Gy2AU",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": 112,
+                          "content": "evt_7C1D",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "C2lkUf",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": 104,
+                          "content": "/v1/orders",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "mnyvc",
+                          "fill": "$success",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "200",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "F3Bg5p",
+                      "fill": "$line",
+                      "width": "fill_container",
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "p0HZzN",
+                      "name": "TableRow",
+                      "width": "fill_container",
+                      "padding": [
+                        8,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "hhVCK",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": 112,
+                          "content": "evt_3B8E",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "n6ZGWH",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": 104,
+                          "content": "/v1/refunds",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "y12Zbj",
+                          "fill": "$danger",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "500",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9.5,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "p2i0rB",
+                      "fill": "$line",
+                      "width": "fill_container",
+                      "height": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "nRQo7",
+                  "name": "TableNote",
+                  "fill": "$muted",
+                  "content": "0px · full-bleed rows, no shadow",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 9,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ZOT9p",
+          "name": "SheetStatusRow",
+          "width": "fill_container",
+          "gap": 24,
+          "children": [
+            {
+              "type": "frame",
+              "id": "wPhww",
+              "name": "SheetColumn",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "sqE9J",
+                  "name": "Label 06 / SHEET + LENS",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Cl4Q9",
+                      "name": "LabelText",
+                      "fill": "$primary-text",
+                      "content": "06 / SHEET + LENS",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9.5,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "x35nC",
+                      "fill": "$line",
+                      "width": "fill_container",
+                      "height": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BhSDd",
+                  "name": "SheetSample",
+                  "width": "fill_container",
+                  "height": 104,
+                  "fill": "$ink",
+                  "cornerRadius": 16,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 16,
+                  "justifyContent": "end",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HgAKl",
+                      "name": "SheetTitle",
+                      "fill": "$surface",
+                      "content": "Sheets and glass lenses.",
+                      "fontFamily": "$font-sans",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "DrjEt",
+                      "name": "SheetNote",
+                      "fill": "$accent",
+                      "content": "16 · ONLY OVER IMAGERY OR MODALS",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "LMiJW",
+              "name": "StatusColumn",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ecZE5",
+                  "name": "Label 07 / STATUS",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "RjtPY",
+                      "name": "LabelText",
+                      "fill": "$primary-text",
+                      "content": "07 / STATUS",
+                      "fontFamily": "$font-mono",
+                      "fontSize": 9.5,
+                      "fontWeight": "normal",
+                      "letterSpacing": 1
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "X30y0",
+                      "fill": "$line",
+                      "width": "fill_container",
+                      "height": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "t91bB",
+                  "name": "StatusRow",
+                  "width": "fill_container",
+                  "height": 104,
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "R3W8l",
+                      "name": "PillDelivered",
+                      "fill": "$success-soft",
+                      "cornerRadius": 100,
+                      "gap": 5,
+                      "padding": [
+                        5,
+                        9
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "mK1Uo",
+                          "fill": "$success",
+                          "width": 5,
+                          "height": 5
+                        },
+                        {
+                          "type": "text",
+                          "id": "a7Gd3",
+                          "fill": "$success",
+                          "content": "Delivered",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cVs3m",
+                      "name": "PillRetrying",
+                      "fill": "$accent",
+                      "cornerRadius": 100,
+                      "gap": 5,
+                      "padding": [
+                        5,
+                        9
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "xJaMZ",
+                          "fill": "$primary",
+                          "width": 5,
+                          "height": 5
+                        },
+                        {
+                          "type": "text",
+                          "id": "Es6f7",
+                          "fill": "$primary-text",
+                          "content": "Retrying",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WdGON",
+                      "name": "PillFailed",
+                      "fill": "$danger-soft",
+                      "cornerRadius": 100,
+                      "gap": 5,
+                      "padding": [
+                        5,
+                        9
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "e3jGk",
+                          "fill": "$danger",
+                          "width": 5,
+                          "height": 5
+                        },
+                        {
+                          "type": "text",
+                          "id": "TItHV",
+                          "fill": "$danger",
+                          "content": "Failed",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mGSis",
+                      "name": "Avatar",
+                      "width": 26,
+                      "height": 26,
+                      "fill": "$secondary",
+                      "cornerRadius": 100,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "U8o19t",
+                          "fill": "$ink",
+                          "content": "AB",
+                          "fontFamily": "$font-mono",
+                          "fontSize": 9,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "yNa87",
+                  "name": "StatusNote",
+                  "fill": "$muted",
+                  "content": "999px · status and avatars only. No pill buttons.",
+                  "fontFamily": "$font-mono",
+                  "fontSize": 9,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "lZwAn",
+          "name": "FooterRule",
+          "fill": "$line",
+          "width": "fill_container",
+          "height": 1
+        },
+        {
+          "type": "frame",
+          "id": "Y4O3k",
+          "name": "BoardFooter",
+          "width": "fill_container",
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "G4JEd",
+              "name": "FooterNote",
+              "fill": "$muted",
+              "content": "ELEVATION IS A LINE AND A TINT — NOT A SHADOW.",
+              "fontFamily": "$font-mono",
+              "fontSize": 9,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "e4vR7",
+              "name": "FooterTag",
+              "fill": "$primary-text",
+              "content": "HARVEST / SHARP LANE",
+              "fontFamily": "$font-mono",
+              "fontSize": 9,
+              "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "paper": {
+      "type": "color",
+      "value": "#FFEFE8"
+    },
+    "surface": {
+      "type": "color",
+      "value": "#FFF8F2"
+    },
+    "ink": {
+      "type": "color",
+      "value": "#1A1410"
+    },
+    "muted": {
+      "type": "color",
+      "value": "#7D6A5B"
+    },
+    "line": {
+      "type": "color",
+      "value": "#E7D6C9"
+    },
+    "primary": {
+      "type": "color",
+      "value": "#A95A28"
+    },
+    "secondary": {
+      "type": "color",
+      "value": "#DAA260"
+    },
+    "accent": {
+      "type": "color",
+      "value": "#F0DDD1"
+    },
+    "success": {
+      "type": "color",
+      "value": "#2A6E4C"
+    },
+    "success-soft": {
+      "type": "color",
+      "value": "#E3F0E8"
+    },
+    "danger": {
+      "type": "color",
+      "value": "#A62B22"
+    },
+    "danger-soft": {
+      "type": "color",
+      "value": "#F7E2DF"
+    },
+    "font-sans": {
+      "type": "string",
+      "value": "DM Sans"
+    },
+    "font-mono": {
+      "type": "string",
+      "value": "DM Mono"
+    },
+    "font-display": {
+      "type": "string",
+      "value": "Rubik Mono One"
+    },
+    "font-ethiopic": {
+      "type": "string",
+      "value": "Habesha Serif"
+    },
+    "primary-text": {
+      "type": "color",
+      "value": "#8F4519"
+    },
+    "font-ethiopic-ui": {
+      "type": "string",
+      "value": "Weldba"
+    }
+  },
+  "fileToken": "d1143355-bc43-4cd2-8398-c318b8d79ed6",
+  "fonts": [
+    {
+      "name": "Habesha Serif",
+      "url": "Habesha_Serif_Distort_f4a16c352c.ttf"
+    },
+    {
+      "name": "weldba",
+      "url": "Waldba_Wookianos_Regular_82dc20e729.ttf"
+    }
+  ]
+}
