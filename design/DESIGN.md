@@ -19,7 +19,7 @@ then fix this file in the same commit.
 | `Color Scheme - Harvest` | The 8 core color roles (see §2), plus success/danger pairs in the variables |
 | `Type Specimen - Harvest` | The bilingual type system: Latin + Ge'ez faces, sizes, line heights (§3) |
 | `Surfaces & Radius - Harvest` | The corner-radius lane `0 / 2 / 4 / 8 / 16 / 999` and control specs (§4) |
-| `Logo - Seal Break` | Final logo direction (picked 2026-12-10): Seal Break mark in `$primary`/`$ink`/`$paper`, marketing-header lockup (icon + wordmark) and dashboard logo-only variants (§9) |
+| `Logo - Wave Concepts` | Logo exploration restarted 2026-12-10 from a rounded-wave reference: six soft-ribbon variants V1–V6, unsettled (§9) |
 
 There are no reusable components in the `.pen` file yet. Everything in §6 is
 drawn per-board, not yet componentized.
@@ -264,10 +264,11 @@ canonical rule.
 Deliberately out of scope for this file — the tokens above are the
 constraints these will be built under:
 
-- ~~Logo / wordmark~~ — **done 2026-12-10:** Seal Break picked from three
-  tested concepts; master at `design/logo/signet-seal-break.svg`, lockups on
-  the `Logo - Seal Break` board. Remaining: favicon small-size cut (the dot
-  tightens at 16px) and exported variants — see `design/logo/BRIEF.md`
+- Logo / wordmark — **restarted 2026-12-10:** all previous logo directions
+  wiped. New exploration on the `Logo - Wave Concepts` board (soft rounded
+  wave language). Pick one, then finalize: marketing-header lockup (icon +
+  wordmark), dashboard logo-only variant, favicon cut, exported variants.
+  Master file lands in `design/logo/` once picked
 - App icon
 - Favicon set
 - OG image
@@ -285,6 +286,5 @@ grounds; dark-mode grounds (see §8.3).
 | `design/DESIGN.md` | This file |
 | `design/Habesha_Serif_Distort_*.ttf` | Habesha Serif (Ge'ez display) as used in the specimen |
 | `design/Waldba_Wookianos_Regular_*.ttf` | Waldba Wookianos (Ge'ez UI, Pen label "Weldba") as used in the specimen |
-| `design/logo/signet-seal-break.svg` | Logo master — Seal Break mark, Harvest primary `#A95A28` |
-| `design/logo/BRIEF.md` + `concept-sheet.png` | Logo brief/decision record and the concept-selection sheet |
+| `design/logo/` | Logo work — master SVG lands here once a direction is picked |
 | `design/refs/` | Reference material (currently empty) |
