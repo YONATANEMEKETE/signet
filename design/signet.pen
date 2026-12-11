@@ -10,9 +10,9 @@
       "clip": true,
       "width": 560,
       "height": 352,
-      "fill": "#FAFAF7",
+      "fill": "$surface",
       "cornerRadius": 16,
-      "stroke": "#E8E6DF",
+      "stroke": "$line",
       "strokeWidth": 1,
       "layout": "vertical",
       "gap": 14,
@@ -38,7 +38,7 @@
                   "cornerRadius": 2,
                   "id": "q0Rhe",
                   "name": "Accent Bar",
-                  "fill": "#A95A28",
+                  "fill": "$primary",
                   "width": 3,
                   "height": 32
                 },
@@ -53,9 +53,9 @@
                       "type": "text",
                       "id": "Ii1RQ",
                       "name": "Palette Number",
-                      "fill": "#7D6A5B",
+                      "fill": "$muted",
                       "content": "COLOR SCHEME",
-                      "fontFamily": "IBM Plex Mono",
+                      "fontFamily": "$font-mono",
                       "fontSize": 8,
                       "fontWeight": "500",
                       "letterSpacing": 1.2
@@ -64,10 +64,10 @@
                       "type": "text",
                       "id": "FRVM4",
                       "name": "Palette Name",
-                      "fill": "#1A1410",
+                      "fill": "$ink",
                       "content": "Harvest",
                       "lineHeight": 1.1,
-                      "fontFamily": "Fraunces",
+                      "fontFamily": "$font-sans",
                       "fontSize": 22,
                       "fontWeight": "600"
                     }
@@ -102,13 +102,13 @@
                   "children": [
                     {
                       "type": "rectangle",
-                      "cornerRadius": 6,
+                      "cornerRadius": 4,
                       "id": "YggSH",
                       "name": "PAPER Color",
-                      "fill": "#FFEFE8",
+                      "fill": "$paper",
                       "width": "fill_container",
                       "height": 48,
-                      "stroke": "#00000012",
+                      "stroke": "$line",
                       "strokeWidth": 1
                     },
                     {
@@ -123,9 +123,9 @@
                           "type": "text",
                           "id": "MRVkt",
                           "name": "Role",
-                          "fill": "#7D6A5B",
+                          "fill": "$muted",
                           "content": "PAPER",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5,
                           "fontWeight": "500",
                           "letterSpacing": 0.6
@@ -134,9 +134,9 @@
                           "type": "text",
                           "id": "RnmCE",
                           "name": "Hex",
-                          "fill": "#1A1410",
+                          "fill": "$ink",
                           "content": "#FFEFE8",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5
                         }
                       ]
@@ -153,13 +153,13 @@
                   "children": [
                     {
                       "type": "rectangle",
-                      "cornerRadius": 6,
+                      "cornerRadius": 4,
                       "id": "sSmtr",
                       "name": "SURFACE Color",
-                      "fill": "#FFF8F2",
+                      "fill": "$surface",
                       "width": "fill_container",
                       "height": 48,
-                      "stroke": "#00000012",
+                      "stroke": "$line",
                       "strokeWidth": 1
                     },
                     {
@@ -174,9 +174,9 @@
                           "type": "text",
                           "id": "PpJ3V",
                           "name": "Role",
-                          "fill": "#7D6A5B",
+                          "fill": "$muted",
                           "content": "SURFACE",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5,
                           "fontWeight": "500",
                           "letterSpacing": 0.6
@@ -185,9 +185,9 @@
                           "type": "text",
                           "id": "QWIRc",
                           "name": "Hex",
-                          "fill": "#1A1410",
+                          "fill": "$ink",
                           "content": "#FFF8F2",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5
                         }
                       ]
@@ -204,13 +204,13 @@
                   "children": [
                     {
                       "type": "rectangle",
-                      "cornerRadius": 6,
+                      "cornerRadius": 4,
                       "id": "H3y98",
                       "name": "INK Color",
-                      "fill": "#1A1410",
+                      "fill": "$ink",
                       "width": "fill_container",
                       "height": 48,
-                      "stroke": "#00000012",
+                      "stroke": "$line",
                       "strokeWidth": 1
                     },
                     {
@@ -225,9 +225,9 @@
                           "type": "text",
                           "id": "QtaBX",
                           "name": "Role",
-                          "fill": "#7D6A5B",
+                          "fill": "$muted",
                           "content": "INK",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5,
                           "fontWeight": "500",
                           "letterSpacing": 0.6
@@ -236,9 +236,9 @@
                           "type": "text",
                           "id": "P7Xzd0",
                           "name": "Hex",
-                          "fill": "#1A1410",
+                          "fill": "$ink",
                           "content": "#1A1410",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5
                         }
                       ]
@@ -255,13 +255,13 @@
                   "children": [
                     {
                       "type": "rectangle",
-                      "cornerRadius": 6,
+                      "cornerRadius": 4,
                       "id": "tKmRQ",
                       "name": "MUTED Color",
-                      "fill": "#7D6A5B",
+                      "fill": "$muted",
                       "width": "fill_container",
                       "height": 48,
-                      "stroke": "#00000012",
+                      "stroke": "$line",
                       "strokeWidth": 1
                     },
                     {
@@ -276,9 +276,9 @@
                           "type": "text",
                           "id": "d0VQh",
                           "name": "Role",
-                          "fill": "#7D6A5B",
+                          "fill": "$muted",
                           "content": "MUTED",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5,
                           "fontWeight": "500",
                           "letterSpacing": 0.6
@@ -287,9 +287,9 @@
                           "type": "text",
                           "id": "sbbca",
                           "name": "Hex",
-                          "fill": "#1A1410",
+                          "fill": "$ink",
                           "content": "#7D6A5B",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5
                         }
                       ]
@@ -315,13 +315,13 @@
                   "children": [
                     {
                       "type": "rectangle",
-                      "cornerRadius": 6,
+                      "cornerRadius": 4,
                       "id": "apLMU",
                       "name": "LINE Color",
-                      "fill": "#E7D6C9",
+                      "fill": "$line",
                       "width": "fill_container",
                       "height": 48,
-                      "stroke": "#00000012",
+                      "stroke": "$line",
                       "strokeWidth": 1
                     },
                     {
@@ -336,9 +336,9 @@
                           "type": "text",
                           "id": "nNj5a",
                           "name": "Role",
-                          "fill": "#7D6A5B",
+                          "fill": "$muted",
                           "content": "LINE",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5,
                           "fontWeight": "500",
                           "letterSpacing": 0.6
@@ -347,9 +347,9 @@
                           "type": "text",
                           "id": "hXNML",
                           "name": "Hex",
-                          "fill": "#1A1410",
+                          "fill": "$ink",
                           "content": "#E7D6C9",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5
                         }
                       ]
@@ -366,13 +366,13 @@
                   "children": [
                     {
                       "type": "rectangle",
-                      "cornerRadius": 6,
+                      "cornerRadius": 4,
                       "id": "Lvnup",
                       "name": "PRIMARY Color",
-                      "fill": "#A95A28",
+                      "fill": "$primary",
                       "width": "fill_container",
                       "height": 48,
-                      "stroke": "#00000012",
+                      "stroke": "$line",
                       "strokeWidth": 1
                     },
                     {
@@ -387,9 +387,9 @@
                           "type": "text",
                           "id": "Z7oxq1",
                           "name": "Role",
-                          "fill": "#7D6A5B",
+                          "fill": "$muted",
                           "content": "PRIMARY",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5,
                           "fontWeight": "500",
                           "letterSpacing": 0.6
@@ -398,9 +398,9 @@
                           "type": "text",
                           "id": "Ea3Kv",
                           "name": "Hex",
-                          "fill": "#1A1410",
+                          "fill": "$ink",
                           "content": "#A95A28",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5
                         }
                       ]
@@ -417,13 +417,13 @@
                   "children": [
                     {
                       "type": "rectangle",
-                      "cornerRadius": 6,
+                      "cornerRadius": 4,
                       "id": "u7Dftz",
                       "name": "SECONDARY Color",
-                      "fill": "#DAA260",
+                      "fill": "$secondary",
                       "width": "fill_container",
                       "height": 48,
-                      "stroke": "#00000012",
+                      "stroke": "$line",
                       "strokeWidth": 1
                     },
                     {
@@ -438,9 +438,9 @@
                           "type": "text",
                           "id": "OMcuo",
                           "name": "Role",
-                          "fill": "#7D6A5B",
+                          "fill": "$muted",
                           "content": "SECONDARY",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5,
                           "fontWeight": "500",
                           "letterSpacing": 0.6
@@ -449,9 +449,9 @@
                           "type": "text",
                           "id": "wmUlS",
                           "name": "Hex",
-                          "fill": "#1A1410",
+                          "fill": "$ink",
                           "content": "#DAA260",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5
                         }
                       ]
@@ -468,13 +468,13 @@
                   "children": [
                     {
                       "type": "rectangle",
-                      "cornerRadius": 6,
+                      "cornerRadius": 4,
                       "id": "i4AVHk",
                       "name": "ACCENT Color",
-                      "fill": "#F0DDD1",
+                      "fill": "$accent",
                       "width": "fill_container",
                       "height": 48,
-                      "stroke": "#00000012",
+                      "stroke": "$line",
                       "strokeWidth": 1
                     },
                     {
@@ -489,9 +489,9 @@
                           "type": "text",
                           "id": "L207S",
                           "name": "Role",
-                          "fill": "#7D6A5B",
+                          "fill": "$muted",
                           "content": "ACCENT",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5,
                           "fontWeight": "500",
                           "letterSpacing": 0.6
@@ -500,9 +500,9 @@
                           "type": "text",
                           "id": "V5N4K",
                           "name": "Hex",
-                          "fill": "#1A1410",
+                          "fill": "$ink",
                           "content": "#F0DDD1",
-                          "fontFamily": "IBM Plex Mono",
+                          "fontFamily": "$font-mono",
                           "fontSize": 7.5
                         }
                       ]
@@ -518,9 +518,9 @@
           "id": "nrc4o",
           "name": "In Use",
           "width": "fill_container",
-          "fill": "#FFEFE8",
-          "cornerRadius": 10,
-          "stroke": "#E7D6C9",
+          "fill": "$paper",
+          "cornerRadius": 8,
+          "stroke": "$line",
           "strokeWidth": 1,
           "layout": "vertical",
           "gap": 10,
@@ -545,9 +545,9 @@
                       "type": "text",
                       "id": "oqmYH",
                       "name": "Delivery Title",
-                      "fill": "#1A1410",
+                      "fill": "$ink",
                       "content": "Delivery",
-                      "fontFamily": "IBM Plex Sans",
+                      "fontFamily": "$font-sans",
                       "fontSize": 11,
                       "fontWeight": "600"
                     },
@@ -555,9 +555,9 @@
                       "type": "text",
                       "id": "vXGU7",
                       "name": "Delivery ID",
-                      "fill": "#7D6A5B",
+                      "fill": "$muted",
                       "content": "dlv_8f3a · orders-api",
-                      "fontFamily": "IBM Plex Mono",
+                      "fontFamily": "$font-mono",
                       "fontSize": 8,
                       "fontWeight": "normal"
                     }
@@ -574,8 +574,8 @@
                       "type": "frame",
                       "id": "tfGvM",
                       "name": "Secondary Button",
-                      "cornerRadius": 6,
-                      "stroke": "#E7D6C9",
+                      "cornerRadius": 4,
+                      "stroke": "$line",
                       "strokeWidth": 1,
                       "padding": [
                         7,
@@ -587,9 +587,9 @@
                           "type": "text",
                           "id": "H2oDiQ",
                           "name": "Label",
-                          "fill": "#1A1410",
+                          "fill": "$ink",
                           "content": "View",
-                          "fontFamily": "IBM Plex Sans",
+                          "fontFamily": "$font-sans",
                           "fontSize": 9.5,
                           "fontWeight": "500"
                         }
@@ -599,8 +599,8 @@
                       "type": "frame",
                       "id": "xPcG7",
                       "name": "Primary Button",
-                      "fill": "#A95A28",
-                      "cornerRadius": 6,
+                      "fill": "$primary",
+                      "cornerRadius": 4,
                       "padding": [
                         7,
                         12
@@ -611,9 +611,9 @@
                           "type": "text",
                           "id": "S4tpS",
                           "name": "Label",
-                          "fill": "#FFF8F2",
+                          "fill": "$surface",
                           "content": "Replay",
-                          "fontFamily": "IBM Plex Sans",
+                          "fontFamily": "$font-sans",
                           "fontSize": 9.5,
                           "fontWeight": "600"
                         }
@@ -642,9 +642,9 @@
                       "type": "frame",
                       "id": "LokwN",
                       "name": "Pending Pill",
-                      "fill": "#FFF8F2",
+                      "fill": "$surface",
                       "cornerRadius": 999,
-                      "stroke": "#E7D6C9",
+                      "stroke": "$line",
                       "strokeWidth": 1,
                       "gap": 4,
                       "padding": [
@@ -657,7 +657,7 @@
                           "type": "ellipse",
                           "id": "cjHr7",
                           "name": "Dot",
-                          "fill": "#7D6A5B",
+                          "fill": "$muted",
                           "width": 4,
                           "height": 4
                         },
@@ -665,9 +665,9 @@
                           "type": "text",
                           "id": "COS92",
                           "name": "Label",
-                          "fill": "#7D6A5B",
+                          "fill": "$muted",
                           "content": "Pending",
-                          "fontFamily": "IBM Plex Sans",
+                          "fontFamily": "$font-sans",
                           "fontSize": 8,
                           "fontWeight": "500"
                         }
@@ -677,7 +677,7 @@
                       "type": "frame",
                       "id": "VRMFw",
                       "name": "In progress Pill",
-                      "fill": "#F0DDD1",
+                      "fill": "$accent",
                       "cornerRadius": 999,
                       "gap": 4,
                       "padding": [
@@ -690,7 +690,7 @@
                           "type": "ellipse",
                           "id": "TXkTl",
                           "name": "Dot",
-                          "fill": "#A95A28",
+                          "fill": "$primary",
                           "width": 4,
                           "height": 4
                         },
@@ -698,9 +698,9 @@
                           "type": "text",
                           "id": "K020M",
                           "name": "Label",
-                          "fill": "#1A1410",
+                          "fill": "$ink",
                           "content": "In progress",
-                          "fontFamily": "IBM Plex Sans",
+                          "fontFamily": "$font-sans",
                           "fontSize": 8,
                           "fontWeight": "500"
                         }
@@ -710,7 +710,7 @@
                       "type": "frame",
                       "id": "GpHD2",
                       "name": "Dead letter Pill",
-                      "fill": "#1A1410",
+                      "fill": "$ink",
                       "cornerRadius": 999,
                       "gap": 4,
                       "padding": [
@@ -723,7 +723,7 @@
                           "type": "ellipse",
                           "id": "fh5tB",
                           "name": "Dot",
-                          "fill": "#FFEFE8",
+                          "fill": "$paper",
                           "width": 4,
                           "height": 4
                         },
@@ -731,9 +731,9 @@
                           "type": "text",
                           "id": "q2sHv",
                           "name": "Label",
-                          "fill": "#FFEFE8",
+                          "fill": "$paper",
                           "content": "Dead letter",
-                          "fontFamily": "IBM Plex Sans",
+                          "fontFamily": "$font-sans",
                           "fontSize": 8,
                           "fontWeight": "500"
                         }
@@ -745,7 +745,7 @@
                   "type": "text",
                   "id": "qyvZh",
                   "name": "Amharic",
-                  "fill": "#7D6A5B",
+                  "fill": "$muted",
                   "textGrowth": "fixed-width",
                   "width": 210,
                   "content": "እያንዳንዱ ማሳወቂያ ይደርሳል።",
@@ -770,12 +770,12 @@
               "type": "text",
               "id": "lkRuf",
               "name": "Description",
-              "fill": "#7D6A5B",
+              "fill": "$muted",
               "textGrowth": "fixed-width",
               "width": 360,
               "content": "Blush cream, terracotta, and ochre. Earthy, editorial, grounded.",
               "lineHeight": 1.4,
-              "fontFamily": "IBM Plex Sans",
+              "fontFamily": "$font-sans",
               "fontSize": 9.5,
               "fontWeight": "normal"
             },
@@ -783,10 +783,10 @@
               "type": "text",
               "id": "DVIGS",
               "name": "System",
-              "fill": "#7D6A5B",
+              "fill": "$muted",
               "content": "SIGNET / COLOR STUDY",
               "textAlign": "right",
-              "fontFamily": "IBM Plex Mono",
+              "fontFamily": "$font-mono",
               "fontSize": 7.5,
               "fontWeight": "normal",
               "letterSpacing": 0.8
@@ -801,7 +801,7 @@
       "x": -1241,
       "y": -3499,
       "name": "Type Specimen - Harvest",
-      "context": "Bilingual type system: DM Sans for UI; Rubik Mono One for accents; DM Mono for machine data; Habesha Serif for Ge'ez display; Weldba for Ge'ez UI. Habesha license unverified.",
+      "context": "Bilingual type system: DM Sans for UI; Rubik Mono One for accents; DM Mono for machine data; Habesha Serif for Ge'ez display; Weldba for Ge'ez UI.",
       "width": 1120,
       "fill": "$paper",
       "layout": "vertical",
@@ -1315,7 +1315,7 @@
                   "width": "fill_container",
                   "content": "ሁሉንም ሙከራና ጭነት ይመርምሩ።",
                   "lineHeight": 1.45,
-                  "fontFamily": "weldba",
+                  "fontFamily": "$font-ethiopic-ui",
                   "fontSize": 17
                 },
                 {
@@ -1388,7 +1388,7 @@
                   "width": "fill_container",
                   "content": "የፊርማ ምስጢር",
                   "lineHeight": 1.45,
-                  "fontFamily": "weldba",
+                  "fontFamily": "$font-ethiopic-ui",
                   "fontSize": 13
                 },
                 {
@@ -1522,7 +1522,7 @@
           "name": "AccentStrip",
           "width": "fill_container",
           "fill": "$ink",
-          "cornerRadius": 10,
+          "cornerRadius": 8,
           "padding": [
             22,
             28
@@ -1661,7 +1661,7 @@
                       "name": "PrimaryButton",
                       "context": "Primary action; replays a delivery in the demo. Read-only elsewhere.",
                       "fill": "$primary",
-                      "cornerRadius": 8,
+                      "cornerRadius": 4,
                       "padding": [
                         13,
                         22
@@ -1685,7 +1685,7 @@
                       "id": "Mfsvr",
                       "name": "SecondaryButton",
                       "fill": "$surface",
-                      "cornerRadius": 8,
+                      "cornerRadius": 4,
                       "stroke": "$line",
                       "strokeWidth": 1,
                       "padding": [
@@ -1767,7 +1767,7 @@
                           "name": "PillSucceeded",
                           "context": "Status is never colour-only: dot plus text label.",
                           "fill": "$success-soft",
-                          "cornerRadius": 100,
+                          "cornerRadius": 999,
                           "gap": 6,
                           "padding": [
                             6,
@@ -1801,7 +1801,7 @@
                           "name": "PillRetrying",
                           "context": "Status is never colour-only: dot plus text label.",
                           "fill": "$accent",
-                          "cornerRadius": 100,
+                          "cornerRadius": 999,
                           "gap": 6,
                           "padding": [
                             6,
@@ -1835,7 +1835,7 @@
                           "name": "PillFailed",
                           "context": "Status is never colour-only: dot plus text label.",
                           "fill": "$danger-soft",
-                          "cornerRadius": 100,
+                          "cornerRadius": 999,
                           "gap": 6,
                           "padding": [
                             6,
@@ -1877,7 +1877,7 @@
                           "id": "GdNTB",
                           "name": "PillAmharic",
                           "fill": "$success-soft",
-                          "cornerRadius": 100,
+                          "cornerRadius": 999,
                           "gap": 6,
                           "padding": [
                             6,
@@ -1909,7 +1909,7 @@
                           "id": "MwQp2",
                           "name": "PillAmharic",
                           "fill": "$accent",
-                          "cornerRadius": 100,
+                          "cornerRadius": 999,
                           "gap": 6,
                           "padding": [
                             6,
@@ -1941,7 +1941,7 @@
                           "id": "sLYXe",
                           "name": "PillAmharic",
                           "fill": "$danger-soft",
-                          "cornerRadius": 100,
+                          "cornerRadius": 999,
                           "gap": 6,
                           "padding": [
                             6,
@@ -2102,7 +2102,7 @@
               "fill": "$muted",
               "textGrowth": "fixed-width",
               "width": "fill_container",
-              "content": "DIRECTION — DM Sans carries every UI surface. Rubik Mono One is a single-weight display face: wordmark, eyebrows, hero numerals. DM Mono carries IDs, timestamps and payloads. Habesha Serif carries Ge'ez display; its Distort cut is a poster face, too dense for tables. Weldba carries Ge'ez UI at 12–16px. Habesha's font.et license is unverified — clear it before production.",
+              "content": "DIRECTION — DM Sans carries every UI surface. Rubik Mono One is a single-weight display face: wordmark, eyebrows, hero numerals. DM Mono carries IDs, timestamps and payloads. Habesha Serif carries Ge'ez display; its Distort cut is a poster face, too dense for tables. Weldba carries Ge'ez UI at 12–16px.",
               "lineHeight": 1.65,
               "fontFamily": "$font-mono",
               "fontSize": 11,
@@ -2174,9 +2174,9 @@
               "name": "TitleEthiopic",
               "fill": "$muted",
               "content": "ማዕዘኖች — 0 · 2 · 4 · 8 · 16 · 999",
-              "lineHeight": 1.55,
-              "fontFamily": "$font-ethiopic-ui",
-              "fontSize": 17,
+              "lineHeight": 1.35,
+              "fontFamily": "$font-ethiopic",
+              "fontSize": 22,
               "fontWeight": "normal"
             },
             {
@@ -2940,7 +2940,7 @@
                           "id": "Gac4p",
                           "name": "DeliveredPill",
                           "fill": "$success-soft",
-                          "cornerRadius": 100,
+                          "cornerRadius": 999,
                           "gap": 5,
                           "padding": [
                             4,
@@ -3453,7 +3453,7 @@
                       "id": "R3W8l",
                       "name": "PillDelivered",
                       "fill": "$success-soft",
-                      "cornerRadius": 100,
+                      "cornerRadius": 999,
                       "gap": 5,
                       "padding": [
                         5,
@@ -3484,7 +3484,7 @@
                       "id": "cVs3m",
                       "name": "PillRetrying",
                       "fill": "$accent",
-                      "cornerRadius": 100,
+                      "cornerRadius": 999,
                       "gap": 5,
                       "padding": [
                         5,
@@ -3515,7 +3515,7 @@
                       "id": "WdGON",
                       "name": "PillFailed",
                       "fill": "$danger-soft",
-                      "cornerRadius": 100,
+                      "cornerRadius": 999,
                       "gap": 5,
                       "padding": [
                         5,
@@ -3548,7 +3548,7 @@
                       "width": 26,
                       "height": 26,
                       "fill": "$secondary",
-                      "cornerRadius": 100,
+                      "cornerRadius": 999,
                       "justifyContent": "center",
                       "alignItems": "center",
                       "children": [
@@ -3597,16 +3597,6 @@
           "children": [
             {
               "type": "text",
-              "id": "G4JEd",
-              "name": "FooterNote",
-              "fill": "$muted",
-              "content": "ELEVATION IS A LINE AND A TINT — NOT A SHADOW.",
-              "fontFamily": "$font-mono",
-              "fontSize": 9,
-              "fontWeight": "normal"
-            },
-            {
-              "type": "text",
               "id": "e4vR7",
               "name": "FooterTag",
               "fill": "$primary-text",
@@ -3616,6 +3606,253 @@
               "fontWeight": "normal"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "pb6F3",
+      "x": 2919,
+      "y": -3499,
+      "name": "LogoFinalK",
+      "context": "Final K logo board: mark only, English lockup, and Amharic lockup. K artwork copied unchanged from the Round 2 board.",
+      "width": 980,
+      "height": 990,
+      "fill": "$paper",
+      "layout": "vertical",
+      "gap": 28,
+      "padding": 48,
+      "children": [
+        {
+          "type": "text",
+          "id": "PBrit",
+          "name": "LogoFinalEyebrow",
+          "fill": "$primary-text",
+          "content": "BRAND / FINAL MARK — CONCEPT K",
+          "fontFamily": "$font-mono",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "PoSaj",
+          "name": "LogoFinalHeading",
+          "fill": "$ink",
+          "content": "Signet logo — K",
+          "fontFamily": "$font-sans",
+          "fontSize": 28,
+          "fontWeight": "600"
+        },
+        {
+          "type": "text",
+          "id": "iJ2fR",
+          "name": "LogoFinalSubhead",
+          "fill": "$muted",
+          "textGrowth": "fixed-width",
+          "width": 860,
+          "content": "Transparent SVG mark, ink arch + terracotta dot. Logo only first, then English and Amharic lockups below.",
+          "fontFamily": "$font-sans",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "pAcLg",
+          "name": "LogoOnlySection",
+          "context": "Section 1: the K mark alone, cropped to its artwork bounds.",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 16,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "MShDH",
+              "name": "LogoOnlyLabel",
+              "fill": "$primary-text",
+              "content": "01 · LOGO ONLY",
+              "fontFamily": "$font-mono",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "Ws0dU",
+              "name": "LogoMarkOnly",
+              "clip": true,
+              "width": 98,
+              "height": 94,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "path",
+                  "id": "AoQbZ",
+                  "x": 0,
+                  "y": 0,
+                  "geometry": "M63.77878 0.12131c0.34013-0.03528 0.68237-0.05963 1.02461-0.07265 37.30167-1.37263 68.99106 26.44652 71.0004 64.04877 0.0567 1.04358 0.08816 2.08905 0.12387 3.13348l-34.33072 0.02835c-0.02098-7.08444-2.29279-13.97928-6.48569-19.68921-5.74454-7.8576-13.60545-12.21191-23.12089-13.6933-0.90492-0.10436-1.81407-0.17323-2.7253-0.206-8.98317-0.32441-17.72238 2.96175-24.26666 9.12461-7.09122 6.65546-10.34854 14.86034-10.6595 24.45781l-34.3389-0.01155c0.07559-15.99612 5.85161-31.44106 16.29065-43.56077 12.28755-14.22182 28.78629-22.20581 47.48813-23.55954z",
+                  "fill": "$ink",
+                  "width": 97.9,
+                  "height": 48.4
+                },
+                {
+                  "type": "path",
+                  "id": "iwZQL",
+                  "x": 29.7,
+                  "y": 54.8,
+                  "geometry": "M24.28026 0.11382c14.74763-1.35477 27.78413 9.54202 29.06698 24.29657 1.28496 14.75473-9.67291 27.73978-24.43315 28.95303-14.65947 1.20505-27.5368-9.66403-28.81189-24.31903-1.2753-14.65479 9.53117-27.58502 24.17806-28.93057z",
+                  "fill": "$primary",
+                  "width": 38.5,
+                  "height": 38.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "BWtu3",
+          "name": "EnglishLockup",
+          "gap": 40,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "VszUn",
+              "name": "LogoMarkEnglish",
+              "clip": true,
+              "width": 98,
+              "height": 94,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "path",
+                  "id": "iLnsA",
+                  "x": 0,
+                  "y": 0,
+                  "geometry": "M63.77878 0.12131c0.34013-0.03528 0.68237-0.05963 1.02461-0.07265 37.30167-1.37263 68.99106 26.44652 71.0004 64.04877 0.0567 1.04358 0.08816 2.08905 0.12387 3.13348l-34.33072 0.02835c-0.02098-7.08444-2.29279-13.97928-6.48569-19.68921-5.74454-7.8576-13.60545-12.21191-23.12089-13.6933-0.90492-0.10436-1.81407-0.17323-2.7253-0.206-8.98317-0.32441-17.72238 2.96175-24.26666 9.12461-7.09122 6.65546-10.34854 14.86034-10.6595 24.45781l-34.3389-0.01155c0.07559-15.99612 5.85161-31.44106 16.29065-43.56077 12.28755-14.22182 28.78629-22.20581 47.48813-23.55954z",
+                  "fill": "$ink",
+                  "width": 97.9,
+                  "height": 48.4
+                },
+                {
+                  "type": "path",
+                  "id": "utkbA",
+                  "x": 29.7,
+                  "y": 54.8,
+                  "geometry": "M24.28026 0.11382c14.74763-1.35477 27.78413 9.54202 29.06698 24.29657 1.28496 14.75473-9.67291 27.73978-24.43315 28.95303-14.65947 1.20505-27.5368-9.66403-28.81189-24.31903-1.2753-14.65479 9.53117-27.58502 24.17806-28.93057z",
+                  "fill": "$primary",
+                  "width": 38.5,
+                  "height": 38.5
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "oAlD9",
+              "name": "WordmarkEnglish",
+              "fill": "$ink",
+              "content": "Signet",
+              "fontFamily": "$font-display",
+              "fontSize": 96,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "turHk",
+          "name": "AmharicLockupSection",
+          "context": "Section 3: K mark with the Amharic wordmark in Habesha Serif.",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 16,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "BtzdK",
+              "name": "AmharicLockupLabel",
+              "fill": "$primary-text",
+              "content": "03 · LOGO + NAME — AMHARIC",
+              "fontFamily": "$font-mono",
+              "fontSize": 11,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "yKpaN",
+              "name": "AmharicLockup",
+              "gap": 40,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "w7pFo",
+                  "name": "LogoMarkAmharic",
+                  "clip": true,
+                  "width": 98,
+                  "height": 94,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "hX8qZ",
+                      "x": 0,
+                      "y": 0,
+                      "geometry": "M63.77878 0.12131c0.34013-0.03528 0.68237-0.05963 1.02461-0.07265 37.30167-1.37263 68.99106 26.44652 71.0004 64.04877 0.0567 1.04358 0.08816 2.08905 0.12387 3.13348l-34.33072 0.02835c-0.02098-7.08444-2.29279-13.97928-6.48569-19.68921-5.74454-7.8576-13.60545-12.21191-23.12089-13.6933-0.90492-0.10436-1.81407-0.17323-2.7253-0.206-8.98317-0.32441-17.72238 2.96175-24.26666 9.12461-7.09122 6.65546-10.34854 14.86034-10.6595 24.45781l-34.3389-0.01155c0.07559-15.99612 5.85161-31.44106 16.29065-43.56077 12.28755-14.22182 28.78629-22.20581 47.48813-23.55954z",
+                      "fill": "$ink",
+                      "width": 97.9,
+                      "height": 48.4
+                    },
+                    {
+                      "type": "path",
+                      "id": "vnU28",
+                      "x": 29.7,
+                      "y": 54.8,
+                      "geometry": "M24.28026 0.11382c14.74763-1.35477 27.78413 9.54202 29.06698 24.29657 1.28496 14.75473-9.67291 27.73978-24.43315 28.95303-14.65947 1.20505-27.5368-9.66403-28.81189-24.31903-1.2753-14.65479 9.53117-27.58502 24.17806-28.93057z",
+                      "fill": "$primary",
+                      "width": 38.5,
+                      "height": 38.5
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "Y7dapO",
+                  "name": "WordmarkAmharic",
+                  "fill": "$ink",
+                  "content": "ሲግኔት",
+                  "fontFamily": "$font-ethiopic",
+                  "fontSize": 96,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "xl14u",
+      "x": 1186,
+      "y": -3588,
+      "name": "EnglishLockupSection",
+      "context": "Section 2: K mark with the English Signet wordmark in Rubik Mono One.",
+      "width": "fill_container(884)",
+      "layout": "vertical",
+      "gap": 16,
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "text",
+          "id": "eMejG",
+          "name": "EnglishLockupLabel",
+          "fill": "$primary-text",
+          "content": "02 · LOGO + WORDMARK — ENGLISH",
+          "fontFamily": "$font-mono",
+          "fontSize": 11,
+          "fontWeight": "normal"
         }
       ]
     }
