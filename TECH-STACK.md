@@ -119,9 +119,12 @@ dependencies (`new Signet({ apiKey, locale })`; `events.send/list`,
 entry point, `@signet/sdk/webhooks` (`verifySignature` via Web Crypto —
 Node, Bun, Deno, Cloudflare Workers), so server code never imports the
 client. SDK types generate from the Nest OpenAPI spec so the contract cannot
-drift (api.md §OpenAPI). Fallback package name `signet-webhooks` if the npm
-scope is unavailable; npm scope ownership and the publish/versioning pipeline
-are open decisions (§17/§20).
+drift (api.md §OpenAPI). Published name decided 2026-12-11: **`@signet/sdk`**
+(primary; npm registry check shows no package under this name — the `@signet`
+scope/org is to be reserved and ownership verified when publish credentials
+are set up). Fallback is **`signet-webhooks`** (unscoped) only if `@signet/sdk`
+proves unavailable at that point. Versioning/publishing: Changesets,
+SDK-only (§17).
 
 ## 9. Internationalization (`packages/i18n`)
 
@@ -223,11 +226,16 @@ job (§14) → Playwright smoke. Nx/GitHub Actions cache for build outputs.
 
 ## 17. Releases & documentation
 
-- Manual semver tags (`vX.Y.Z`) + GitHub Releases; landing `/changelog`
-  authored as content-collection files per release (screens.md). No
-  Changesets/release-please for internal packages. **Exception to decide:**
-  `@signet/sdk` is npm-published (§8), so its versioning/publishing pipeline
-  (incl. whether Changesets is adopted for the SDK only) is an open decision.
+- Product releases: manual semver tags (`vX.Y.Z`) + GitHub Releases; landing
+  `/changelog` authored as content-collection files per release (screens.md).
+- SDK releases — **Changesets, for `@signet/sdk` only** (decided 2026-12-11):
+  `@changesets/cli` + `changesets/action` in GitHub Actions. PRs that change
+  `packages/sdk` include a changeset entry; merging the generated Version
+  Packages PR publishes `@signet/sdk` to npm (trusted publishing/OIDC
+  preferred) and writes `packages/sdk/CHANGELOG.md`. All internal packages
+  and apps are `private: true` and are never versioned or published by
+  Changesets. SDK cadence is independent of product `vX.Y.Z` tags; SDK
+  releases are noted on the landing changelog when user-relevant.
 - Repo docs shipped with the scaffold: `README.md` (setup, deploy, ADR/
   glossary links), `CONTRIBUTING.md` (conventions + the exact commands CI
   runs), `SECURITY.md` (disclosure contact).
@@ -243,6 +251,7 @@ job (§14) → Playwright smoke. Nx/GitHub Actions cache for build outputs.
 | Render | NestJS API + worker (single service, sleeps) | Free; ~1 min cold wake covered by QStash timeout |
 | Supabase | Managed Postgres only (no Supabase Auth) | Free; nightly maintenance connection prevents pausing |
 | Upstash | QStash (1,000 msgs/day, 7-day max delay, 1 MB msgs) + Redis | Free |
+| npm registry | `@signet/sdk` publishing via Changesets (fallback name `signet-webhooks`) | Free; scope ownership verified at publish setup (§8) |
 
 ## 19. Spike gates & fallbacks (decided, not assumptions)
 
@@ -258,12 +267,12 @@ job (§14) → Playwright smoke. Nx/GitHub Actions cache for build outputs.
 ## 20. Explicitly not adopted (day zero)
 
 Nx Cloud · Nx generators · ESLint/Prettier (fallback only, §11) · Sentry ·
-Changesets · coverage % gate · Doppler/Infisical · devcontainer · Google
-Fonts runtime requests · Supabase Auth · Fastify · paid always-on hosting.
+Changesets for internal packages (SDK-only adoption, §17) · coverage % gate ·
+Doppler/Infisical · devcontainer · Google Fonts runtime requests ·
+Supabase Auth · Fastify · paid always-on hosting.
 
 **Deferred decisions:** dashboard forms library (first form slice) ·
-error-tracking choice · coverage thresholds · SDK publish mechanics (npm
-scope availability, versioning pipeline) ·
+error-tracking choice · coverage thresholds ·
 logo/favicon/OG assets and any dark-mode variant (`design/DESIGN.md` §8–9).
 
 ## 21. Assumptions on record
