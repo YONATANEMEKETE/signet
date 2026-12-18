@@ -1,30 +1,52 @@
-# Issue tracker: Local Markdown
+# Issue tracker: GitHub Issues + specs in the repo
 
-Issues and specs for this repo live as markdown files in `.scratch/`.
+Issues live in GitHub Issues on `YONATANEMEKETE/signet`. Feature specs and
+wayfinding maps live in the codebase under `.scratch/`.
 
 ## Conventions
 
-- One feature per directory: `.scratch/<feature-slug>/`
-- The spec is `.scratch/<feature-slug>/spec.md`
-- Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
-- Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
-- Comments and conversation history append to the bottom of the file under a `## Comments` heading
+- Issues are GitHub issues, never markdown ticket files. Create and read them
+  with `gh issue ...` or the GitHub UI.
+- Triage state is a GitHub label (see `triage-labels.md`). Work type uses
+  `type:*` labels, area uses `area:*` labels, and the GitHub Project board
+  tracks status.
+- One spec per feature: `.scratch/<feature-slug>/spec.md`, committed in the
+  repo and linked from the feature's epic issue. Do not recreate
+  `.scratch/<feature-slug>/issues/`; implementation tickets are GitHub issues
+  that link back to the spec path.
+- Ticket conversation and decisions live on the GitHub issue. Specs record
+  settled decisions; PRs close issues with `Closes #<number>`.
 
 ## When a skill says "publish to the issue tracker"
 
-Create a new file under `.scratch/<feature-slug>/` (creating the directory if needed).
+Create a GitHub issue:
+
+```sh
+gh issue create --title "<title>" --body "<body>" --label "<label>"
+```
+
+Use the labels from `triage-labels.md` plus `type:*`/`area:*` labels. Link the
+spec path in the body when the issue belongs to a slice. Add the issue to the
+Project board.
 
 ## When a skill says "fetch the relevant ticket"
 
-Read the file at the referenced path. The user will normally pass the path or the issue number directly.
+Run `gh issue view <number> --comments`, or open the URL the user passes. If
+the issue links a spec under `.scratch/<feature-slug>/spec.md`, read it too.
 
 ## Wayfinding operations
 
-Used by `/wayfinder`. The **map** is a file with one **child** file per ticket.
+Used by `/wayfinder`. The **map** stays a repo file at
+`.scratch/<effort>/map.md` (Notes / Decisions-so-far / Fog body).
 
-- **Map**: `.scratch/<effort>/map.md` (the Notes / Decisions-so-far / Fog body).
-- **Child ticket**: `.scratch/<effort>/issues/NN-<slug>.md`, numbered from `01`, with the question in the body. A `Type:` line records the ticket type (`research`/`prototype`/`grilling`/`task`); a `Status:` line records `claimed`/`resolved`.
-- **Blocking**: a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every file it lists is `resolved`.
-- **Frontier**: scan `.scratch/<effort>/issues/` for files that are open, unblocked, and unclaimed; first by number wins.
-- **Claim**: set `Status: claimed` and save before any work.
-- **Resolve**: append the answer under an `## Answer` heading, set `Status: resolved`, then append a context pointer (gist + link) to the map's Decisions-so-far in `map.md`.
+- **Child ticket**: a GitHub issue labelled `wayfinder` whose body starts with
+  `Effort: <effort>`, `Type: research|prototype|grilling|task`, and
+  `Blocked by: #NN, #NN` when applicable. Link it from the map.
+- **Blocking**: a ticket is unblocked when every issue listed in its
+  `Blocked by:` line is closed.
+- **Frontier**: open `wayfinder` issues for the effort that are unblocked and
+  unassigned; first by issue number wins.
+- **Claim**: assign yourself and set the issue's Project status to
+  `In Progress` before starting.
+- **Resolve**: answer in a comment, close the issue, then append a context
+  pointer (gist + issue link) to the map's Decisions-so-far in `map.md`.
