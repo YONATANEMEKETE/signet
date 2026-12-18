@@ -165,13 +165,13 @@ SDK-only (§17).
 
 ## 10. Local development
 
-| Concern            | Choice                                                                                                                           |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| Version management | **mise** (`.tool-versions` pins Bun + Node) — standard setup locally **and** in CI (`mise` action), so versions match everywhere |
-| Install guard      | Root `preinstall` script **hard-fails** non-Bun installs                                                                         |
-| Local services     | Docker Compose for **Postgres + Redis only**; apps run on the host via Bun. QStash and GitHub OAuth stubbed locally              |
-| Editor             | `.editorconfig` + committed `.vscode/{extensions,settings}` (Nx Console, Oxc, Tailwind, Astro; oxfmt as formatter)               |
-| Devcontainer       | **None** day zero                                                                                                                |
+| Concern            | Choice                                                                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Version management | **mise** (`mise.toml` pins Node, Bun, gitleaks) — standard setup locally **and** in CI (`mise` action), so versions match everywhere |
+| Install guard      | Root `preinstall` script **hard-fails** non-Bun installs                                                                             |
+| Local services     | Docker Compose for **Postgres + Redis only**; apps run on the host via Bun. QStash and GitHub OAuth stubbed locally                  |
+| Editor             | `.editorconfig` + committed `.vscode/{extensions,settings}` (Nx Console, Oxc, Tailwind, Astro; oxfmt as formatter)                   |
+| Devcontainer       | **None** day zero                                                                                                                    |
 
 Environment variables: Zod-validated schema per app (`src/env.ts`), fail-fast
 at boot; committed `.env.example` files with no real values; real secrets

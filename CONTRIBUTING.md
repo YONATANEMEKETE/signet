@@ -9,7 +9,7 @@ bun run check
 ```
 
 - Use Bun for installs (`bun install`); the root `preinstall` guard rejects npm/yarn/pnpm.
-- Node 24 LTS, Bun, and gitleaks are pinned in `.tool-versions`; Husky hooks run through `mise exec` so they use those versions.
+- Node 24 LTS, Bun, and gitleaks are pinned in `mise.toml`; Husky hooks run through `mise exec` so they use those versions.
 - `bun install` installs the Git hooks via the root `prepare` script.
 
 ## Issues, specs, and the board
@@ -34,9 +34,10 @@ Hooks run locally, but CI repeats every check:
 | ---------- | --------------------------- |
 | Formatting | `bun run fmt:check`         |
 | Lint       | `bun run lint`              |
+| Typecheck  | `bun run typecheck`         |
 | Env files  | `bun run check:tracked-env` |
 
-Typecheck, tests, builds, and the security jobs are added with the app scaffolds. Run `bun run check` before opening a PR.
+Tests, builds, and the security jobs are added with the app scaffolds. Run `bun run check` before opening a PR.
 
 ## Pull requests
 

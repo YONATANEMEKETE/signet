@@ -37,7 +37,7 @@ Apps and packages are added milestone by milestone; see the [Repo setup epic](ht
 
 ## Getting started
 
-Prerequisites: [mise](https://mise.jdx.dev/) (installs Node 24, Bun, and gitleaks from `.tool-versions`) and Docker (local Postgres + Redis, added with the API scaffold).
+Prerequisites: [mise](https://mise.jdx.dev/) (installs Node 24, Bun, and gitleaks from `mise.toml`) and Docker (local Postgres + Redis, added with the API scaffold).
 
 ```sh
 mise install
@@ -63,7 +63,8 @@ Hooks are bypassable (`--no-verify`); CI is authoritative.
 | `bun run fmt:check`         | Check formatting                                      |
 | `bun run lint`              | Lint with oxlint                                      |
 | `bun run lint:fix`          | Lint and apply safe fixes                             |
-| `bun run check`             | Format check + lint (grows with typecheck and tests)  |
+| `bun run typecheck`         | Type-check with `tsc --noEmit`                        |
+| `bun run check`             | Format check + lint + typecheck (grows with tests)    |
 | `bun run check:staged-env`  | Block staged `.env*` files (`.env.example` excepted)  |
 | `bun run check:tracked-env` | Block tracked `.env*` files (`.env.example` excepted) |
 
