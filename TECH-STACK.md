@@ -4,7 +4,7 @@
 hosting revised 2026-12-18 (ADR-0009). This file is the single
 record of every tool and technology Signet uses in development, CI/CD, and
 production. Domain decisions live in the ADRs (`docs/adr/`, ADR-0001–0009
-locked); this file records *what* implements them. If a choice here changes,
+locked); this file records _what_ implements them. If a choice here changes,
 record the change as a new ADR (0010+) and update this file in the same commit.
 
 **Budget constraint:** ~$0/month free tiers are a hard v1 constraint
@@ -14,15 +14,15 @@ majors/choices, the lockfile pins everything else.
 
 ## 1. Surfaces & hosting topology
 
-| Surface | Stack | Host | Public origin |
-|---|---|---|---|
-| Landing (`/`, `/docs`, `/changelog`, `/privacy`, `/terms`) | Astro (static) | Cloudflare Workers (static assets) | `signet.yonatanem.com` |
-| Dashboard + Demo (authenticated) | Next.js 16 App Router, PPR via Cache Components | Vercel (Hobby) | `app.signet.yonatanem.com` |
-| Public API, dashboard API, auth, delivery worker | NestJS (Express) | Render free web service (sleeps when idle) | `api.signet.yonatanem.com` |
-| Postgres | Supabase (managed Postgres only) | Supabase free project | — |
-| Queue (delivery attempts) | Upstash QStash | Upstash | — |
-| Coordination (locks, rate limits, usage counters) | Upstash Redis | Upstash | — |
-| Nightly maintenance | GitHub Actions scheduled workflow | GitHub Actions | — |
+| Surface                                                    | Stack                                           | Host                                       | Public origin              |
+| ---------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------ | -------------------------- |
+| Landing (`/`, `/docs`, `/changelog`, `/privacy`, `/terms`) | Astro (static)                                  | Cloudflare Workers (static assets)         | `signet.yonatanem.com`     |
+| Dashboard + Demo (authenticated)                           | Next.js 16 App Router, PPR via Cache Components | Vercel (Hobby)                             | `app.signet.yonatanem.com` |
+| Public API, dashboard API, auth, delivery worker           | NestJS (Express)                                | Render free web service (sleeps when idle) | `api.signet.yonatanem.com` |
+| Postgres                                                   | Supabase (managed Postgres only)                | Supabase free project                      | —                          |
+| Queue (delivery attempts)                                  | Upstash QStash                                  | Upstash                                    | —                          |
+| Coordination (locks, rate limits, usage counters)          | Upstash Redis                                   | Upstash                                    | —                          |
+| Nightly maintenance                                        | GitHub Actions scheduled workflow               | GitHub Actions                             | —                          |
 
 Source: ADR-0004 (topology), ADR-0009 (dashboard PPR on Vercel, landing on
 Workers static assets), ADR-0002 (QStash/Redis), ADR-0003 (Supabase), ADR-0007
@@ -33,23 +33,23 @@ on that wake inside the static shell.
 
 ## 2. Language & runtime
 
-| Concern | Choice | Notes |
-|---|---|---|
-| Language | TypeScript, `strict` (+ `noUncheckedIndexedAccess`) everywhere | Shared base config in `packages/config`; `tsc --noEmit` is the authoritative type gate |
-| Dev / CI runtime | Bun | Package manager + script runner + local TS execution |
-| Production runtime (API) | **Bun** (default), Node 24 LTS (fallback) | Spike-gated — see §19 |
-| Node | Pinned secondary runtime | Required by the Nx CLI and the Bun-prod fallback |
-| Module system | ESM-first packages; per-app transpilation by framework tooling | Nest built to `dist/` and run with Bun |
+| Concern                  | Choice                                                         | Notes                                                                                  |
+| ------------------------ | -------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Language                 | TypeScript, `strict` (+ `noUncheckedIndexedAccess`) everywhere | Shared base config in `packages/config`; `tsc --noEmit` is the authoritative type gate |
+| Dev / CI runtime         | Bun                                                            | Package manager + script runner + local TS execution                                   |
+| Production runtime (API) | **Bun** (default), Node 24 LTS (fallback)                      | Spike-gated — see §19                                                                  |
+| Node                     | Pinned secondary runtime                                       | Required by the Nx CLI and the Bun-prod fallback                                       |
+| Module system            | ESM-first packages; per-app transpilation by framework tooling | Nest built to `dist/` and run with Bun                                                 |
 
 ## 3. Monorepo & package management
 
-| Concern | Choice | Notes |
-|---|---|---|
-| Monorepo orchestrator | Nx (project graph, task pipeline, module boundaries) | **No Nx Cloud, no Nx generators** — apps scaffolded by native CLIs, then integrated |
-| Package manager | Bun (lockfile committed) | `packageManager` field pins the Bun version |
-| Nx caching | Local cache + GitHub Actions cache | No remote cache on the $0 budget |
-| CI targeting | Nx affected (PRs), all projects (`main`) | `nx run-many` / `nx affected` |
-| Layout | `apps/landing`, `apps/app`, `apps/api`; `packages/i18n`, `packages/ui`, `packages/config`, `packages/api-client`, `packages/sdk` | DB code only in `apps/api` (only Nest touches Postgres). `packages/api-client` (dashboard-internal) is distinct from the public SDK in `packages/sdk` |
+| Concern               | Choice                                                                                                                           | Notes                                                                                                                                                 |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Monorepo orchestrator | Nx (project graph, task pipeline, module boundaries)                                                                             | **No Nx Cloud, no Nx generators** — apps scaffolded by native CLIs, then integrated                                                                   |
+| Package manager       | Bun (lockfile committed)                                                                                                         | `packageManager` field pins the Bun version                                                                                                           |
+| Nx caching            | Local cache + GitHub Actions cache                                                                                               | No remote cache on the $0 budget                                                                                                                      |
+| CI targeting          | Nx affected (PRs), all projects (`main`)                                                                                         | `nx run-many` / `nx affected`                                                                                                                         |
+| Layout                | `apps/landing`, `apps/app`, `apps/api`; `packages/i18n`, `packages/ui`, `packages/config`, `packages/api-client`, `packages/sdk` | DB code only in `apps/api` (only Nest touches Postgres). `packages/api-client` (dashboard-internal) is distinct from the public SDK in `packages/sdk` |
 
 ## 4. Frontend — landing (Astro)
 
@@ -116,27 +116,27 @@ TTFs in `design/`, so mixed Latin/Ge'ez lines fall back per-script inside
 
 ## 7. Backend API (NestJS)
 
-| Concern | Choice | Notes |
-|---|---|---|
-| Framework | NestJS on **Express** (not Fastify) | ADR-0004 |
-| Validation | **Zod-first** via `nestjs-zod` | Schemas are the single source for validation + OpenAPI; strict objects give api.md's "unknown fields rejected" |
-| API docs | **Scalar** UI at `GET /docs`, spec at `GET /openapi.json` | English-only (screens.md); not re-skinned in v1 |
-| AuthN/Z | Better Auth handler mounted by Nest; `ApiKeyGuard` (`/v1`), `SessionGuard` (`/dashboard`), `QstashSignatureGuard` (`/internal/qstash/*`) | ADR-0004 |
-| Logging | Pino (structured JSON, request-id correlated) | No Sentry initially (see §17) |
-| Health | `/health`, `/ready` endpoints | Real from day one (deployed empty shell) |
+| Concern    | Choice                                                                                                                                   | Notes                                                                                                          |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Framework  | NestJS on **Express** (not Fastify)                                                                                                      | ADR-0004                                                                                                       |
+| Validation | **Zod-first** via `nestjs-zod`                                                                                                           | Schemas are the single source for validation + OpenAPI; strict objects give api.md's "unknown fields rejected" |
+| API docs   | **Scalar** UI at `GET /docs`, spec at `GET /openapi.json`                                                                                | English-only (screens.md); not re-skinned in v1                                                                |
+| AuthN/Z    | Better Auth handler mounted by Nest; `ApiKeyGuard` (`/v1`), `SessionGuard` (`/dashboard`), `QstashSignatureGuard` (`/internal/qstash/*`) | ADR-0004                                                                                                       |
+| Logging    | Pino (structured JSON, request-id correlated)                                                                                            | No Sentry initially (see §17)                                                                                  |
+| Health     | `/health`, `/ready` endpoints                                                                                                            | Real from day one (deployed empty shell)                                                                       |
 
 ## 8. Auth, data & delivery infrastructure
 
-| Concern | Choice | Notes |
-|---|---|---|
-| Authentication | Better Auth + Drizzle adapter, GitHub OAuth only | ADR-0003; email/password and Supabase Auth are not used; session cookie scoped to `.signet.yonatanem.com` for the dashboard gate (ADR-0009) |
-| Database | Postgres via Supabase | Session pooler URL for GitHub Actions (ADR-0007) |
-| ORM / migrations | Drizzle ORM + Drizzle Kit; migrations committed in `apps/api` | CI drift check: `drizzle-kit generate` must produce no diff |
-| DB driver | postgres.js | Bun-friendly, ESM |
-| Queue | Upstash QStash — each attempt = one message with only Delivery ID + attempt number; 1,000 msgs/day free budget (ADR-0002/0005) | |
-| Coordination | Upstash Redis — per-Workspace/per-Endpoint rate limits, per-Delivery locks, daily usage counters | Postgres stays source of truth; idempotency claims in Postgres, never Redis |
-| SSRF policy | Per-attempt DNS resolution + IP pinning, no redirects, metadata/private ranges blocked (`ALLOW_PRIVATE_ENDPOINTS` test-only) | ADR-0006 |
-| Maintenance | One runnable entry point in `apps/api` (Bun-run TS), shared by local dev and the nightly workflow: retention prune, storage-cap reconcile, Demo reset via idempotent `seedDemo()` | ADR-0007 |
+| Concern          | Choice                                                                                                                                                                            | Notes                                                                                                                                       |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Authentication   | Better Auth + Drizzle adapter, GitHub OAuth only                                                                                                                                  | ADR-0003; email/password and Supabase Auth are not used; session cookie scoped to `.signet.yonatanem.com` for the dashboard gate (ADR-0009) |
+| Database         | Postgres via Supabase                                                                                                                                                             | Session pooler URL for GitHub Actions (ADR-0007)                                                                                            |
+| ORM / migrations | Drizzle ORM + Drizzle Kit; migrations committed in `apps/api`                                                                                                                     | CI drift check: `drizzle-kit generate` must produce no diff                                                                                 |
+| DB driver        | postgres.js                                                                                                                                                                       | Bun-friendly, ESM                                                                                                                           |
+| Queue            | Upstash QStash — each attempt = one message with only Delivery ID + attempt number; 1,000 msgs/day free budget (ADR-0002/0005)                                                    |                                                                                                                                             |
+| Coordination     | Upstash Redis — per-Workspace/per-Endpoint rate limits, per-Delivery locks, daily usage counters                                                                                  | Postgres stays source of truth; idempotency claims in Postgres, never Redis                                                                 |
+| SSRF policy      | Per-attempt DNS resolution + IP pinning, no redirects, metadata/private ranges blocked (`ALLOW_PRIVATE_ENDPOINTS` test-only)                                                      | ADR-0006                                                                                                                                    |
+| Maintenance      | One runnable entry point in `apps/api` (Bun-run TS), shared by local dev and the nightly workflow: retention prune, storage-cap reconcile, Demo reset via idempotent `seedDemo()` | ADR-0007                                                                                                                                    |
 
 **Public TypeScript SDK (`packages/sdk`, published as `@signet/sdk`):** part
 of v1 per `docs/api.md` §SDK — a thin typed `fetch` wrapper with no runtime
@@ -165,13 +165,13 @@ SDK-only (§17).
 
 ## 10. Local development
 
-| Concern | Choice |
-|---|---|
+| Concern            | Choice                                                                                                                           |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
 | Version management | **mise** (`.tool-versions` pins Bun + Node) — standard setup locally **and** in CI (`mise` action), so versions match everywhere |
-| Install guard | Root `preinstall` script **hard-fails** non-Bun installs |
-| Local services | Docker Compose for **Postgres + Redis only**; apps run on the host via Bun. QStash and GitHub OAuth stubbed locally |
-| Editor | `.editorconfig` + committed `.vscode/{extensions,settings}` (Nx Console, Oxc, Tailwind, Astro; oxfmt as formatter) |
-| Devcontainer | **None** day zero |
+| Install guard      | Root `preinstall` script **hard-fails** non-Bun installs                                                                         |
+| Local services     | Docker Compose for **Postgres + Redis only**; apps run on the host via Bun. QStash and GitHub OAuth stubbed locally              |
+| Editor             | `.editorconfig` + committed `.vscode/{extensions,settings}` (Nx Console, Oxc, Tailwind, Astro; oxfmt as formatter)               |
+| Devcontainer       | **None** day zero                                                                                                                |
 
 Environment variables: Zod-validated schema per app (`src/env.ts`), fail-fast
 at boot; committed `.env.example` files with no real values; real secrets
@@ -180,13 +180,13 @@ only in Render / Cloudflare / Vercel / GitHub secret stores. No paid secrets man
 
 ## 11. Code quality
 
-| Concern | Choice |
-|---|---|
-| Linter | **oxlint** (root config committed) |
-| Formatter | **oxfmt** (`--check` in CI) |
-| Type checking | `tsc --noEmit`, strict, via shared base config; the authoritative gate |
-| Module boundaries | Nx tags/rulesets (apps may not import other apps; DB access only via `apps/api`) |
-| ESLint/Prettier | Not adopted; ESLint added only if a specific blocker is proven |
+| Concern           | Choice                                                                                                                                                                                                                                                                                                                                                        |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Linter            | **oxlint** + **`@nx/oxlint`** (root `.oxlintrc.json`; cached Nx lint targets)                                                                                                                                                                                                                                                                                 |
+| Formatter         | **oxfmt** (`--check` in CI)                                                                                                                                                                                                                                                                                                                                   |
+| Type checking     | `tsc --noEmit`, strict, via shared base config; the authoritative gate                                                                                                                                                                                                                                                                                        |
+| Module boundaries | Nx tags + **`@nx/enforce-module-boundaries`** via the `@nx/oxlint` boundaries plugin (no ESLint): apps may not import other apps; DB access only via `apps/api`; frontend projects may not import DB/Nest packages. The Oxlint JS-plugin bridge is experimental; fallback is Nx Conformance, not ESLint. `@nx/dependency-checks` is unavailable under Oxlint. |
+| ESLint/Prettier   | Not adopted; boundaries run through `@nx/oxlint`                                                                                                                                                                                                                                                                                                              |
 
 ## 12. Git workflow & hooks
 
@@ -217,34 +217,34 @@ job (§14) → Playwright smoke. Nx/GitHub Actions cache for build outputs.
 
 **Deployment (day one, empty shells):**
 
-| Target | Mechanism |
-|---|---|
-| Landing → Cloudflare Workers (static assets) | GitHub Actions via Wrangler on merge to `main`; production only, no PR previews |
-| Dashboard → Vercel (Hobby) | GitHub Actions via Vercel CLI on merge to `main` with `VERCEL_TOKEN` secret; production only, no PR previews |
-| API → Render | Committed `render.yaml` Blueprint, auto-deploy on `main` only; no PR previews (single free service) |
-| DB migrations | Run from the deploy job against Supabase session pooler **before** the Render deploy triggers |
+| Target                                       | Mechanism                                                                                                    |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Landing → Cloudflare Workers (static assets) | GitHub Actions via Wrangler on merge to `main`; production only, no PR previews                              |
+| Dashboard → Vercel (Hobby)                   | GitHub Actions via Vercel CLI on merge to `main` with `VERCEL_TOKEN` secret; production only, no PR previews |
+| API → Render                                 | Committed `render.yaml` Blueprint, auto-deploy on `main` only; no PR previews (single free service)          |
+| DB migrations                                | Run from the deploy job against Supabase session pooler **before** the Render deploy triggers                |
 
 Deploys run only on `main` after required CI checks; v1 has no PR preview
 deployments or staging environment.
 
 ## 14. Security gates
 
-| Gate | Tooling | Failure policy |
-|---|---|---|
-| Dependency vulnerabilities | `bun audit` in CI (OSV-Scanner fallback if Bun's audit proves incomplete on transitive coverage) | **Fail on high/critical** (direct + transitive); medium warns |
-| Dependency updates | Renovate (committed config; weekly grouped PRs; Bun/Nx managers; no automerge initially) | — |
-| Secrets in code | gitleaks (CI + pre-commit), `.env*` gitignored + staged-block + CI tracked-file check, GitHub secret-scanning push protection | Fail |
-| Code scanning | CodeQL on PRs + weekly | Fail on findings per default setup |
-| Env files | `.env*` blocked at gitignore, hook, and CI layers (`.env.example` excepted) | Fail |
+| Gate                       | Tooling                                                                                                                       | Failure policy                                                |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Dependency vulnerabilities | `bun audit` in CI (OSV-Scanner fallback if Bun's audit proves incomplete on transitive coverage)                              | **Fail on high/critical** (direct + transitive); medium warns |
+| Dependency updates         | Renovate (committed config; weekly grouped PRs; Bun/Nx managers; no automerge initially)                                      | —                                                             |
+| Secrets in code            | gitleaks (CI + pre-commit), `.env*` gitignored + staged-block + CI tracked-file check, GitHub secret-scanning push protection | Fail                                                          |
+| Code scanning              | CodeQL on PRs + weekly                                                                                                        | Fail on findings per default setup                            |
+| Env files                  | `.env*` blocked at gitignore, hook, and CI layers (`.env.example` excepted)                                                   | Fail                                                          |
 
 ## 15. Testing
 
-| Layer | Tooling | Notes |
-|---|---|---|
-| Unit / component | Vitest (all apps/packages) | Node env for API/i18n; DOM env for UI/dashboard components |
-| API integration | Testcontainers — real ephemeral Postgres + Redis | Critical paths: idempotency atomicity, quotas, SSRF policy (ADR-0006) |
-| E2E smoke | Playwright | Empty shells and deployed day-one builds; browser coverage grows per slice |
-| Coverage | Reported, **no % gate day zero** | Revisit after the first vertical slice |
+| Layer            | Tooling                                          | Notes                                                                      |
+| ---------------- | ------------------------------------------------ | -------------------------------------------------------------------------- |
+| Unit / component | Vitest (all apps/packages)                       | Node env for API/i18n; DOM env for UI/dashboard components                 |
+| API integration  | Testcontainers — real ephemeral Postgres + Redis | Critical paths: idempotency atomicity, quotas, SSRF policy (ADR-0006)      |
+| E2E smoke        | Playwright                                       | Empty shells and deployed day-one builds; browser coverage grows per slice |
+| Coverage         | Reported, **no % gate day zero**                 | Revisit after the first vertical slice                                     |
 
 ## 16. Observability
 
@@ -276,15 +276,15 @@ deployments or staging environment.
 
 ## 18. External services inventory
 
-| Service | Used for | Tier constraint |
-|---|---|---|
-| GitHub | Repo, Actions CI + nightly + prod deploys, CodeQL, Renovate, Releases | Public repo assumed (ADR-0007 premise; free Actions/CodeQL) |
-| Cloudflare Workers | Landing static assets hosting | Free; static asset requests free and unlimited; no Worker script invoked |
-| Vercel | Dashboard Next.js 16 PPR hosting (CDN shell + request-time holes) | Hobby free (personal hobby project); 300s max function duration; 1M function invocations/mo, 4 CPU-hrs active, 100 GB transfer, 1h logs |
-| Render | NestJS API + worker (single service, sleeps) | Free; ~1 min cold wake covered by QStash timeout |
-| Supabase | Managed Postgres only (no Supabase Auth) | Free; nightly maintenance connection prevents pausing |
-| Upstash | QStash (1,000 msgs/day, 7-day max delay, 1 MB msgs) + Redis | Free |
-| npm registry | `@signet/sdk` publishing via Changesets (fallback name `signet-webhooks`) | Free; scope ownership verified at publish setup (§8) |
+| Service            | Used for                                                                  | Tier constraint                                                                                                                         |
+| ------------------ | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| GitHub             | Repo, Actions CI + nightly + prod deploys, CodeQL, Renovate, Releases     | Public repo assumed (ADR-0007 premise; free Actions/CodeQL)                                                                             |
+| Cloudflare Workers | Landing static assets hosting                                             | Free; static asset requests free and unlimited; no Worker script invoked                                                                |
+| Vercel             | Dashboard Next.js 16 PPR hosting (CDN shell + request-time holes)         | Hobby free (personal hobby project); 300s max function duration; 1M function invocations/mo, 4 CPU-hrs active, 100 GB transfer, 1h logs |
+| Render             | NestJS API + worker (single service, sleeps)                              | Free; ~1 min cold wake covered by QStash timeout                                                                                        |
+| Supabase           | Managed Postgres only (no Supabase Auth)                                  | Free; nightly maintenance connection prevents pausing                                                                                   |
+| Upstash            | QStash (1,000 msgs/day, 7-day max delay, 1 MB msgs) + Redis               | Free                                                                                                                                    |
+| npm registry       | `@signet/sdk` publishing via Changesets (fallback name `signet-webhooks`) | Free; scope ownership verified at publish setup (§8)                                                                                    |
 
 ## 19. Spike gates & fallbacks (decided, not assumptions)
 
@@ -305,7 +305,7 @@ deployments or staging environment.
 
 ## 20. Explicitly not adopted (day zero)
 
-Nx Cloud · Nx generators · ESLint/Prettier (fallback only, §11) · Sentry ·
+Nx Cloud · Nx generators · ESLint/Prettier (module boundaries use `@nx/oxlint`, §11) · Sentry ·
 Changesets for internal packages (SDK-only adoption, §17) · coverage % gate ·
 Doppler/Infisical · devcontainer · Google Fonts runtime requests ·
 Supabase Auth · Fastify · paid always-on hosting ·

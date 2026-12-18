@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "nrwl.angular-console",
+    "oxc.oxc-vscode",
+    "bradlc.vscode-tailwindcss",
+    "astro-build.astro-vscode"
+  ]
+}

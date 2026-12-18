@@ -14,11 +14,11 @@ then fix this file in the same commit.
 
 ## 0. Source boards in `signet.pen`
 
-| Frame | What it settles |
-| --- | --- |
-| `Color Scheme - Harvest` | The 8 core color roles (see §2), plus success/danger pairs in the variables |
-| `Type Specimen - Harvest` | The bilingual type system: Latin + Ge'ez faces, sizes, line heights (§3) |
-| `Surfaces & Radius - Harvest` | The corner-radius lane `0 / 2 / 4 / 8 / 16 / 999` and control specs (§4) |
+| Frame                         | What it settles                                                             |
+| ----------------------------- | --------------------------------------------------------------------------- |
+| `Color Scheme - Harvest`      | The 8 core color roles (see §2), plus success/danger pairs in the variables |
+| `Type Specimen - Harvest`     | The bilingual type system: Latin + Ge'ez faces, sizes, line heights (§3)    |
+| `Surfaces & Radius - Harvest` | The corner-radius lane `0 / 2 / 4 / 8 / 16 / 999` and control specs (§4)    |
 
 There are no reusable components in the `.pen` file yet. Everything in §6 is
 drawn per-board, not yet componentized.
@@ -46,39 +46,39 @@ drawn per-board, not yet componentized.
 Pen variable names are the canonical token names. Values below are the
 current variable values (no light/dark theming exists yet — see §8).
 
-| Pen variable | Hex | Role | Use |
-| --- | --- | --- | --- |
-| `$paper` | `#FFEFE8` | Page background | App canvas, table body, inverted-strip text |
-| `$surface` | `#FFF8F2` | Raised surface | Cards, inputs, buttons, pills on `$paper` |
-| `$ink` | `#1A1410` | Primary text / inverse surface | Headings, body text, dead-letter pill, dark strips |
-| `$muted` | `#7D6A5B` | Secondary text | Meta lines, labels, captions (see contrast note) |
-| `$line` | `#E7D6C9` | Border / divider | 1px strokes, hairline rules, table row separators |
-| `$primary` | `#A95A28` | Primary action (terracotta) | Primary button fill, retrying dot, accent marks |
-| `$primary-text` | `#8F4519` | Action text on light | Eyebrows, table headers, ghost-button and selected-chip text, retrying-pill text |
-| `$secondary` | `#DAA260` | Secondary accent (ochre) | Accents **on `$ink` only** — e.g. hero numerals, accent-strip labels |
-| `$accent` | `#F0DDD1` | Soft tint fill | Retrying pill background, table head, method chips, soft tiles |
-| `$success` | `#2A6E4C` | Success | Succeeded/delivered dot + text |
-| `$success-soft` | `#E3F0E8` | Success fill | Succeeded/delivered pill background |
-| `$danger` | `#A62B22` | Danger | Failed dot + text, error status codes |
-| `$danger-soft` | `#F7E2DF` | Danger fill | Failed pill background |
+| Pen variable    | Hex       | Role                           | Use                                                                              |
+| --------------- | --------- | ------------------------------ | -------------------------------------------------------------------------------- |
+| `$paper`        | `#FFEFE8` | Page background                | App canvas, table body, inverted-strip text                                      |
+| `$surface`      | `#FFF8F2` | Raised surface                 | Cards, inputs, buttons, pills on `$paper`                                        |
+| `$ink`          | `#1A1410` | Primary text / inverse surface | Headings, body text, dead-letter pill, dark strips                               |
+| `$muted`        | `#7D6A5B` | Secondary text                 | Meta lines, labels, captions (see contrast note)                                 |
+| `$line`         | `#E7D6C9` | Border / divider               | 1px strokes, hairline rules, table row separators                                |
+| `$primary`      | `#A95A28` | Primary action (terracotta)    | Primary button fill, retrying dot, accent marks                                  |
+| `$primary-text` | `#8F4519` | Action text on light           | Eyebrows, table headers, ghost-button and selected-chip text, retrying-pill text |
+| `$secondary`    | `#DAA260` | Secondary accent (ochre)       | Accents **on `$ink` only** — e.g. hero numerals, accent-strip labels             |
+| `$accent`       | `#F0DDD1` | Soft tint fill                 | Retrying pill background, table head, method chips, soft tiles                   |
+| `$success`      | `#2A6E4C` | Success                        | Succeeded/delivered dot + text                                                   |
+| `$success-soft` | `#E3F0E8` | Success fill                   | Succeeded/delivered pill background                                              |
+| `$danger`       | `#A62B22` | Danger                         | Failed dot + text, error status codes                                            |
+| `$danger-soft`  | `#F7E2DF` | Danger fill                    | Failed pill background                                                           |
 
 CSS equivalents (for implementation; names follow the Pen variables):
 
 ```css
 :root {
-  --paper: #FFEFE8;
-  --surface: #FFF8F2;
-  --ink: #1A1410;
-  --muted: #7D6A5B;
-  --line: #E7D6C9;
-  --primary: #A95A28;
-  --primary-text: #8F4519;
-  --secondary: #DAA260;
-  --accent: #F0DDD1;
-  --success: #2A6E4C;
-  --success-soft: #E3F0E8;
-  --danger: #A62B22;
-  --danger-soft: #F7E2DF;
+  --paper: #ffefe8;
+  --surface: #fff8f2;
+  --ink: #1a1410;
+  --muted: #7d6a5b;
+  --line: #e7d6c9;
+  --primary: #a95a28;
+  --primary-text: #8f4519;
+  --secondary: #daa260;
+  --accent: #f0ddd1;
+  --success: #2a6e4c;
+  --success-soft: #e3f0e8;
+  --danger: #a62b22;
+  --danger-soft: #f7e2df;
 }
 ```
 
@@ -101,17 +101,17 @@ CSS equivalents (for implementation; names follow the Pen variables):
 
 ### 2.3 Contrast (WCAG AA, computed 2026-12-10)
 
-| Pair | Ratio | Verdict |
-| --- | --- | --- |
-| `$ink` on `$surface` | 17.34 : 1 | AAA |
-| `$ink` on `$paper` | 16.30 : 1 | AAA |
-| `$paper` on `$ink` (inverted strips) | 16.30 : 1 | AAA |
-| `$secondary` on `$ink` | 8.09 : 1 | AAA |
-| `$primary-text` on `$surface` / `$paper` / `$accent` | 6.58 / 6.19 / 5.26 : 1 | AA |
-| `$danger` on `$danger-soft` | 5.65 : 1 | AA |
-| `$success` on `$success-soft` | 5.21 : 1 | AA |
-| `$surface` on `$primary` (primary-button text) | 4.78 : 1 | AA |
-| `$muted` on `$surface` / `$paper` | 4.89 / 4.59 : 1 | AA — tightest pair; secondary/meta text only |
+| Pair                                                 | Ratio                  | Verdict                                      |
+| ---------------------------------------------------- | ---------------------- | -------------------------------------------- |
+| `$ink` on `$surface`                                 | 17.34 : 1              | AAA                                          |
+| `$ink` on `$paper`                                   | 16.30 : 1              | AAA                                          |
+| `$paper` on `$ink` (inverted strips)                 | 16.30 : 1              | AAA                                          |
+| `$secondary` on `$ink`                               | 8.09 : 1               | AAA                                          |
+| `$primary-text` on `$surface` / `$paper` / `$accent` | 6.58 / 6.19 / 5.26 : 1 | AA                                           |
+| `$danger` on `$danger-soft`                          | 5.65 : 1               | AA                                           |
+| `$success` on `$success-soft`                        | 5.21 : 1               | AA                                           |
+| `$surface` on `$primary` (primary-button text)       | 4.78 : 1               | AA                                           |
+| `$muted` on `$surface` / `$paper`                    | 4.89 / 4.59 : 1        | AA — tightest pair; secondary/meta text only |
 
 ## 3. Typography
 
@@ -120,13 +120,13 @@ UI face. **Do not substitute faces across roles.**
 
 ### 3.1 Font roles
 
-| Pen variable | Face | Role |
-| --- | --- | --- |
-| `$font-sans` | **DM Sans** | Every Latin UI surface: headings, body, buttons, labels |
-| `$font-mono` | **DM Mono** | Machine data only — event IDs, timestamps, routes, status codes, payloads; also eyebrows/section labels (uppercase, letter-spaced). Tabular numerals |
-| `$font-display` | **Rubik Mono One** | **Accent only.** Single-weight display face: the `Signet` wordmark, hero numerals (`200`), accent phrases (`REPLAY · INSPECT · RETRY`). Never body text, never data |
-| `$font-ethiopic` | **Habesha Serif** | Ge'ez display: headlines and the `ሲግኔት` wordmark. The local file is the *Distort* cut — a poster face, too dense for tables |
-| `$font-ethiopic-ui` | **Weldba** | Ge'ez UI: body, labels, pills at small sizes |
+| Pen variable        | Face               | Role                                                                                                                                                                |
+| ------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `$font-sans`        | **DM Sans**        | Every Latin UI surface: headings, body, buttons, labels                                                                                                             |
+| `$font-mono`        | **DM Mono**        | Machine data only — event IDs, timestamps, routes, status codes, payloads; also eyebrows/section labels (uppercase, letter-spaced). Tabular numerals                |
+| `$font-display`     | **Rubik Mono One** | **Accent only.** Single-weight display face: the `Signet` wordmark, hero numerals (`200`), accent phrases (`REPLAY · INSPECT · RETRY`). Never body text, never data |
+| `$font-ethiopic`    | **Habesha Serif**  | Ge'ez display: headlines and the `ሲግኔት` wordmark. The local file is the _Distort_ cut — a poster face, too dense for tables                                         |
+| `$font-ethiopic-ui` | **Weldba**         | Ge'ez UI: body, labels, pills at small sizes                                                                                                                        |
 
 Notes:
 
@@ -146,17 +146,17 @@ Notes:
 Sizes are Latin / Ge'ez. Ge'ez is +1px and taller — never set Ge'ez type at
 the Latin size and let line-height clip it.
 
-| Role | Latin | Ge'ez | Latin line-height | Ge'ez line-height | Notes |
-| --- | --- | --- | --- | --- | --- |
-| Display (page) | DM Sans 600, 48 | Habesha Serif 50 | 1.05 | 1.4 | Hero only ("Every delivery, on the record.") |
-| Display | DM Sans 600, 32 | Habesha Serif 33 | 1.2 | 1.45 | Section-scale display |
-| Heading | DM Sans 600, 24 | Habesha Serif 26 | 1.2 | 1.45 | "Delivery detail" |
-| Body | DM Sans 16 | Weldba 17 | 1.5 (prose) | 1.55 | Table rows in the specimen use 1.2 / 1.45 |
-| Label | DM Sans 500, 12 | Weldba 13 | 1.4 | 1.45 | Uppercase in UI ("SIGNING SECRET") |
-| Mono / machine data | DM Mono 13 | DM Mono 13 | 1.4–1.5 | 1.45 | IDs, `200 OK · 128ms`, timestamps |
-| Eyebrow (section label) | DM Mono 10.5–11, letter-spacing 1.2, `$primary-text` | Weldba ~11–12 | — | — | "TYPE SCALE / BILINGUAL" rows, with a 1px `$line` rule beside or below |
-| Wordmark | Rubik Mono One 44 (`Signet`) | Habesha Serif 44 (`ሲግኔት`) | 1.25 (Ge'ez) | — | Specimen lockup only — not yet a logo (§9) |
-| Accent numeral | Rubik Mono One 56 | — | — | — | On `$ink` strips, `$secondary` fill |
+| Role                    | Latin                                                | Ge'ez                     | Latin line-height | Ge'ez line-height | Notes                                                                  |
+| ----------------------- | ---------------------------------------------------- | ------------------------- | ----------------- | ----------------- | ---------------------------------------------------------------------- |
+| Display (page)          | DM Sans 600, 48                                      | Habesha Serif 50          | 1.05              | 1.4               | Hero only ("Every delivery, on the record.")                           |
+| Display                 | DM Sans 600, 32                                      | Habesha Serif 33          | 1.2               | 1.45              | Section-scale display                                                  |
+| Heading                 | DM Sans 600, 24                                      | Habesha Serif 26          | 1.2               | 1.45              | "Delivery detail"                                                      |
+| Body                    | DM Sans 16                                           | Weldba 17                 | 1.5 (prose)       | 1.55              | Table rows in the specimen use 1.2 / 1.45                              |
+| Label                   | DM Sans 500, 12                                      | Weldba 13                 | 1.4               | 1.45              | Uppercase in UI ("SIGNING SECRET")                                     |
+| Mono / machine data     | DM Mono 13                                           | DM Mono 13                | 1.4–1.5           | 1.45              | IDs, `200 OK · 128ms`, timestamps                                      |
+| Eyebrow (section label) | DM Mono 10.5–11, letter-spacing 1.2, `$primary-text` | Weldba ~11–12             | —                 | —                 | "TYPE SCALE / BILINGUAL" rows, with a 1px `$line` rule beside or below |
+| Wordmark                | Rubik Mono One 44 (`Signet`)                         | Habesha Serif 44 (`ሲግኔት`) | 1.25 (Ge'ez)      | —                 | Specimen lockup only — not yet a logo (§9)                             |
+| Accent numeral          | Rubik Mono One 56                                    | —                         | —                 | —                 | On `$ink` strips, `$secondary` fill                                    |
 
 Line-height rule of thumb from the specimen: **Latin 1.05–1.35, Habesha Serif
 display 1.35–1.4, Weldba UI 1.5–1.6.** (Scale-table rows use 1.45 for Ge'ez
@@ -171,14 +171,14 @@ weight); Habesha Serif / Weldba regular as drawn.
 Canonical rule from `Surfaces & Radius - Harvest`. This section wins over any
 radius drawn on the older specimen boards (§8).
 
-| Radius | Token use | Where |
-| --- | --- | --- |
-| `0` | Tables, images | Full-bleed tables: no rounding, no shadow, rows separated by 1px `$line` |
-| `2` | Inputs, chips | Text fields, selects, method chips (`POST`/`GET`). **Pills are never inputs** |
-| `4` | Buttons, nav | Primary/secondary/ghost buttons, small in-card buttons (Replay) |
-| `8` | Cards, menus | Event cards, menus, machine-data blocks |
-| `16` | Sheets, lens | Sheets and glass lenses — **only over imagery or modals** |
-| `999` | Status, avatars | Status pills (dot + label), avatars. **No pill buttons** |
+| Radius | Token use       | Where                                                                         |
+| ------ | --------------- | ----------------------------------------------------------------------------- |
+| `0`    | Tables, images  | Full-bleed tables: no rounding, no shadow, rows separated by 1px `$line`      |
+| `2`    | Inputs, chips   | Text fields, selects, method chips (`POST`/`GET`). **Pills are never inputs** |
+| `4`    | Buttons, nav    | Primary/secondary/ghost buttons, small in-card buttons (Replay)               |
+| `8`    | Cards, menus    | Event cards, menus, machine-data blocks                                       |
+| `16`   | Sheets, lens    | Sheets and glass lenses — **only over imagery or modals**                     |
+| `999`  | Status, avatars | Status pills (dot + label), avatars. **No pill buttons**                      |
 
 Rules:
 
@@ -278,10 +278,10 @@ grounds; dark-mode grounds (see §8.3).
 
 ## 10. Files
 
-| File | What it is |
-| --- | --- |
-| `design/signet.pen` | Source of truth — Pen variables + the three Harvest boards |
-| `design/DESIGN.md` | This file |
-| `design/Habesha_Serif_Distort_*.ttf` | Habesha Serif (Ge'ez display) as used in the specimen |
+| File                                    | What it is                                                              |
+| --------------------------------------- | ----------------------------------------------------------------------- |
+| `design/signet.pen`                     | Source of truth — Pen variables + the three Harvest boards              |
+| `design/DESIGN.md`                      | This file                                                               |
+| `design/Habesha_Serif_Distort_*.ttf`    | Habesha Serif (Ge'ez display) as used in the specimen                   |
 | `design/Waldba_Wookianos_Regular_*.ttf` | Waldba Wookianos (Ge'ez UI, Pen label "Weldba") as used in the specimen |
-| `design/refs/` | Reference material (currently empty) |
+| `design/refs/`                          | Reference material (currently empty)                                    |

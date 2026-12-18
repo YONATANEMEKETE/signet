@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Environment templates contain placeholders only"
+paths = ['''(^|/)\.env\.example$''']

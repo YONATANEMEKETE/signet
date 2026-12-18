@@ -1,0 +1,37 @@
+{
+  "name": "signet",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "preinstall": "node -e \"if (!(process.env.npm_config_user_agent ?? '').startsWith('bun/')) { console.error('Use bun install (bun.lock) instead of npm/yarn/pnpm.'); process.exit(1); }\"",
+    "prepare": "husky",
+    "graph:ensure": "nx show projects >/dev/null",
+    "fmt": "oxfmt .",
+    "fmt:check": "oxfmt --check .",
+    "lint": "bun run graph:ensure && oxlint --quiet .",
+    "lint:fix": "bun run graph:ensure && oxlint --fix --quiet .",
+    "check": "bun run fmt:check && bun run lint",
+    "check:staged-env": "bun scripts/check-env-files.ts --staged",
+    "check:tracked-env": "bun scripts/check-env-files.ts"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@nx/oxlint": "24.1.1",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0",
+    "nx": "24.1.1",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0"
+  },
+  "engines": {
+    "bun": ">=1.4.5",
+    "node": ">=24 <25"
+  },
+  "packageManager": "bun@1.4.5"
+}
