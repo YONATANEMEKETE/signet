@@ -15,45 +15,45 @@ Status: settled for v1. This is the route map the design system is built against
 
 ## Landing (Astro static on Workers, public)
 
-| Route | Screen | Purpose |
-|---|---|---|
-| `/` | Home | Positioning, how it works, code sample, Free limits, FAQ, CTA |
-| `/docs` | Quickstart | One bilingual guide: send an Event, verify a signature, understand retries |
-| `/changelog` | Changelog | Released versions, newest first. v1.0.0 at launch |
-| `/privacy` | Privacy | Data handling; linked from the GitHub OAuth app |
-| `/terms` | Terms | Acceptable use |
-| `*` | 404 | Designed, links home |
+| Route        | Screen     | Purpose                                                                    |
+| ------------ | ---------- | -------------------------------------------------------------------------- |
+| `/`          | Home       | Positioning, how it works, code sample, Free limits, FAQ, CTA              |
+| `/docs`      | Quickstart | One bilingual guide: send an Event, verify a signature, understand retries |
+| `/changelog` | Changelog  | Released versions, newest first. v1.0.0 at launch                          |
+| `/privacy`   | Privacy    | Data handling; linked from the GitHub OAuth app                            |
+| `/terms`     | Terms      | Acceptable use                                                             |
+| `*`          | 404        | Designed, links home                                                       |
 
 `/changelog` is a content collection: one file per version per Locale, so v1.1 is a new entry, not a layout change. No RSS in v1.
 
 ## Dashboard (Next.js PPR on Vercel, authenticated)
 
-| Route | Screen | Contents |
-|---|---|---|
-| `/sign-in` | Sign in | GitHub OAuth; errors inline |
-| `/` | Overview | Usage snapshot, recent Deliveries, getting-started checklist, Endpoint health |
-| `/endpoints` | Endpoints | List, status, verification badge, quota state |
-| `/endpoints/new` | New Endpoint | Full-page form; SSRF and validation errors inline |
-| `/endpoints/[id]` | Endpoint detail | URL, subscriptions, secret reveal, verification, recent Deliveries, edit, disable, delete |
-| `/events` | Events | List, filter by type |
-| `/events/[id]` | Event detail | Payload and fan-out Deliveries |
-| `/deliveries` | Deliveries | Global list, filters by status, Endpoint, Event |
-| `/deliveries/[id]` | Delivery detail | Attempt timeline, request and response, Replay |
-| `/usage` | Usage | Deliveries, Attempts, storage, retention |
-| `/api-key` | API key | Generate, reveal once, regenerate, last used |
-| `/settings` | Settings | Workspace name, account, sign out |
-| `*` | 404 | In-shell, not the host's default |
+| Route              | Screen          | Contents                                                                                  |
+| ------------------ | --------------- | ----------------------------------------------------------------------------------------- |
+| `/sign-in`         | Sign in         | GitHub OAuth; errors inline                                                               |
+| `/`                | Overview        | Usage snapshot, recent Deliveries, getting-started checklist, Endpoint health             |
+| `/endpoints`       | Endpoints       | List, status, verification badge, quota state                                             |
+| `/endpoints/new`   | New Endpoint    | Full-page form; SSRF and validation errors inline                                         |
+| `/endpoints/[id]`  | Endpoint detail | URL, subscriptions, secret reveal, verification, recent Deliveries, edit, disable, delete |
+| `/events`          | Events          | List, filter by type                                                                      |
+| `/events/[id]`     | Event detail    | Payload and fan-out Deliveries                                                            |
+| `/deliveries`      | Deliveries      | Global list, filters by status, Endpoint, Event                                           |
+| `/deliveries/[id]` | Delivery detail | Attempt timeline, request and response, Replay                                            |
+| `/usage`           | Usage           | Deliveries, Attempts, storage, retention                                                  |
+| `/api-key`         | API key         | Generate, reveal once, regenerate, last used                                              |
+| `/settings`        | Settings        | Workspace name, account, sign out                                                         |
+| `*`                | 404             | In-shell, not the host's default                                                          |
 
 Navigation: Overview, Endpoints, Events, Deliveries, Usage, API key. Settings lives in the account menu.
 
 ## Demo (Next.js PPR on Vercel, read-only)
 
-| Route | Screen |
-|---|---|
-| `/demo` | Seven scenario cards; each explains what it proves and links to its Delivery |
-| `/demo/deliveries` + `/demo/deliveries/[id]` | Shared list and detail templates |
-| `/demo/endpoints` + `/demo/endpoints/[id]` | Includes disabled and unverified states |
-| `/demo/events/[id]` | Payload behind a scenario |
+| Route                                        | Screen                                                                       |
+| -------------------------------------------- | ---------------------------------------------------------------------------- |
+| `/demo`                                      | Seven scenario cards; each explains what it proves and links to its Delivery |
+| `/demo/deliveries` + `/demo/deliveries/[id]` | Shared list and detail templates                                             |
+| `/demo/endpoints` + `/demo/endpoints/[id]`   | Includes disabled and unverified states                                      |
+| `/demo/events/[id]`                          | Payload behind a scenario                                                    |
 
 Demo has its own shell: Scenarios, Deliveries, Endpoints, plus Exit demo. No Usage, API key, or Settings. A persistent banner names the Demo workspace and offers Replay.
 
@@ -89,12 +89,12 @@ Per screen:
 
 ## Dialogs
 
-| Dialog | Trigger | Confirmation |
-|---|---|---|
-| Replay | Delivery detail, terminal only | Explains a new Delivery and quota use |
-| Regenerate API key | API key screen | Old key stops working immediately |
-| Delete Endpoint | Endpoint detail | Delivery history is kept |
-| Enable Endpoint | Auto-disabled banner | No backlog is delivered |
+| Dialog             | Trigger                        | Confirmation                          |
+| ------------------ | ------------------------------ | ------------------------------------- |
+| Replay             | Delivery detail, terminal only | Explains a new Delivery and quota use |
+| Regenerate API key | API key screen                 | Old key stops working immediately     |
+| Delete Endpoint    | Endpoint detail                | Delivery history is kept              |
+| Enable Endpoint    | Auto-disabled banner           | No backlog is delivered               |
 
 ## Out of scope
 

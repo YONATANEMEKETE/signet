@@ -43,30 +43,28 @@ A Delivery is one Event × one subscribed Endpoint. Replay counts as a new Deliv
   "error": {
     "code": "invalid_request",
     "message": "The request body is invalid.",
-    "details": [
-      { "field": "type", "message": "Must match ^[a-z0-9]+(?:[._-][a-z0-9]+)*$." }
-    ],
+    "details": [{ "field": "type", "message": "Must match ^[a-z0-9]+(?:[._-][a-z0-9]+)*$." }],
     "request_id": "req_..."
   }
 }
 ```
 
-| Status | Code | Meaning |
-|---|---|---|
-| 400 | `invalid_request` | Malformed JSON, missing field, or invalid type. |
-| 401 | `unauthorized` | Missing, malformed, revoked, or unknown API key. |
-| 403 | `forbidden` | The key is valid but the action is not allowed for this Workspace. |
-| 404 | `not_found` | The resource does not exist or was evicted. |
-| 409 | `conflict` | The resource is not in a state that allows the action. |
-| 409 | `idempotency_conflict` | The same `Idempotency-Key` was used with a different body. |
-| 413 | `payload_too_large` | The Event payload exceeds 32 KB. |
-| 422 | `unprocessable` | Valid JSON, but the request violates a product rule, such as a blocked Endpoint URL. |
-| 429 | `rate_limited` | Too many requests. |
-| 429 | `delivery_quota_exceeded` | The request would exceed 500 Deliveries today. |
-| 429 | `endpoint_quota_exceeded` | The Workspace already has 3 Endpoints. |
-| 429 | `storage_quota_exceeded` | The request would exceed 100 MB and no Event can be evicted. |
-| 500 | `internal_error` | Unexpected failure. Retry with backoff. |
-| 503 | `unavailable` | A dependency is unavailable. Retry with backoff. |
+| Status | Code                      | Meaning                                                                              |
+| ------ | ------------------------- | ------------------------------------------------------------------------------------ |
+| 400    | `invalid_request`         | Malformed JSON, missing field, or invalid type.                                      |
+| 401    | `unauthorized`            | Missing, malformed, revoked, or unknown API key.                                     |
+| 403    | `forbidden`               | The key is valid but the action is not allowed for this Workspace.                   |
+| 404    | `not_found`               | The resource does not exist or was evicted.                                          |
+| 409    | `conflict`                | The resource is not in a state that allows the action.                               |
+| 409    | `idempotency_conflict`    | The same `Idempotency-Key` was used with a different body.                           |
+| 413    | `payload_too_large`       | The Event payload exceeds 32 KB.                                                     |
+| 422    | `unprocessable`           | Valid JSON, but the request violates a product rule, such as a blocked Endpoint URL. |
+| 429    | `rate_limited`            | Too many requests.                                                                   |
+| 429    | `delivery_quota_exceeded` | The request would exceed 500 Deliveries today.                                       |
+| 429    | `endpoint_quota_exceeded` | The Workspace already has 3 Endpoints.                                               |
+| 429    | `storage_quota_exceeded`  | The request would exceed 100 MB and no Event can be evicted.                         |
+| 500    | `internal_error`          | Unexpected failure. Retry with backoff.                                              |
+| 503    | `unavailable`             | A dependency is unavailable. Retry with backoff.                                     |
 
 A `422` includes field-level `details`. A `429 rate_limited` or `delivery_quota_exceeded` includes `Retry-After` in seconds; quota errors that require freeing capacity may omit it. All `5xx` responses are safe to retry; use `Idempotency-Key` for `POST /v1/events`.
 
@@ -77,9 +75,7 @@ Only prose follows `Accept-Language`. With `Accept-Language: am`, the same error
   "error": {
     "code": "invalid_request",
     "message": "የጥያቄው አካል ትክክል አይደለም።",
-    "details": [
-      { "field": "type", "message": "ከ ^[a-z0-9]+(?:[._-][a-z0-9]+)*$ ጋር መዛመድ አለበት።" }
-    ],
+    "details": [{ "field": "type", "message": "ከ ^[a-z0-9]+(?:[._-][a-z0-9]+)*$ ጋር መዛመድ አለበት።" }],
     "request_id": "req_..."
   }
 }
@@ -413,14 +409,14 @@ GET /v1/usage
 
 ## Rate limits
 
-| Surface | Limit |
-|---|---|
-| `POST /v1/events` | 60 requests/min per Workspace |
-| `POST /v1/deliveries/:id/replay` | 10 requests/min per Workspace |
-| `POST /v1/endpoints/:id/verify` | 1 request/min per Endpoint |
-| Other `/v1` reads | 120 requests/min per Workspace |
-| Auth endpoints | 10 requests/min per IP |
-| Demo Replay | 1 request/10 seconds per session |
+| Surface                          | Limit                            |
+| -------------------------------- | -------------------------------- |
+| `POST /v1/events`                | 60 requests/min per Workspace    |
+| `POST /v1/deliveries/:id/replay` | 10 requests/min per Workspace    |
+| `POST /v1/endpoints/:id/verify`  | 1 request/min per Endpoint       |
+| Other `/v1` reads                | 120 requests/min per Workspace   |
+| Auth endpoints                   | 10 requests/min per IP           |
+| Demo Replay                      | 1 request/10 seconds per session |
 
 These are burst limits; daily quotas are separate. A `429 rate_limited` response includes `Retry-After`, `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset`.
 

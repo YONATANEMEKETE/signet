@@ -1,0 +1,3 @@
+mise exec -- bunx lint-staged
+mise exec -- bun run check:staged-env
+mise exec -- gitleaks git --pre-commit --staged --redact --no-banner --config .gitleaks.toml
