@@ -1,10 +1,11 @@
 # Signet — Tech Stack
 
-**Status:** Settled 2026-12-11 (grilling rounds 1–3). This file is the single
+**Status:** Settled 2026-12-11 (grilling rounds 1–3); dashboard and landing
+hosting revised 2026-12-18 (ADR-0009). This file is the single
 record of every tool and technology Signet uses in development, CI/CD, and
-production. Domain decisions live in the ADRs (`docs/adr/`, ADR-0001–0008
+production. Domain decisions live in the ADRs (`docs/adr/`, ADR-0001–0009
 locked); this file records *what* implements them. If a choice here changes,
-record the change as a new ADR (0009+) and update this file in the same commit.
+record the change as a new ADR (0010+) and update this file in the same commit.
 
 **Budget constraint:** ~$0/month free tiers are a hard v1 constraint
 (ADR-0002/0004/0005). Exact patch versions of Bun, Node, Nx, and frameworks
@@ -15,18 +16,20 @@ majors/choices, the lockfile pins everything else.
 
 | Surface | Stack | Host | Public origin |
 |---|---|---|---|
-| Landing (`/`, `/docs`, `/changelog`, `/privacy`, `/terms`) | Astro (static) | Cloudflare Pages | `signet.yonatanem.com` |
-| Dashboard + Demo (authenticated SPA) | Next.js static export | Cloudflare Pages | `app.signet.yonatanem.com` |
+| Landing (`/`, `/docs`, `/changelog`, `/privacy`, `/terms`) | Astro (static) | Cloudflare Workers (static assets) | `signet.yonatanem.com` |
+| Dashboard + Demo (authenticated) | Next.js 16 App Router, PPR via Cache Components | Vercel (Hobby) | `app.signet.yonatanem.com` |
 | Public API, dashboard API, auth, delivery worker | NestJS (Express) | Render free web service (sleeps when idle) | `api.signet.yonatanem.com` |
 | Postgres | Supabase (managed Postgres only) | Supabase free project | — |
 | Queue (delivery attempts) | Upstash QStash | Upstash | — |
 | Coordination (locks, rate limits, usage counters) | Upstash Redis | Upstash | — |
 | Nightly maintenance | GitHub Actions scheduled workflow | GitHub Actions | — |
 
-Source: ADR-0004 (topology), ADR-0002 (QStash/Redis), ADR-0003 (Supabase),
-ADR-0007 (nightly maintenance). The landing and dashboard never cold-start;
+Source: ADR-0004 (topology), ADR-0009 (dashboard PPR on Vercel, landing on
+Workers static assets), ADR-0002 (QStash/Redis), ADR-0003 (Supabase), ADR-0007
+(nightly maintenance). Landing and dashboard static shells never cold-start;
 the API may take ~1 minute to wake on the Render free tier (QStash's
-15-minute timeout covers this, ADR-0002).
+15-minute timeout covers this, ADR-0002). Server-fetched dashboard holes wait
+on that wake inside the static shell.
 
 ## 2. Language & runtime
 
@@ -50,22 +53,46 @@ the API may take ~1 minute to wake on the Render free tier (QStash's
 
 ## 4. Frontend — landing (Astro)
 
-- Astro static site on Cloudflare Pages: `/`, `/docs`, `/changelog`
-  (content collection, one file per version per locale), `/privacy`, `/terms`.
+- Astro static site on Cloudflare Workers static assets: `/`, `/docs`,
+  `/changelog` (content collection, one file per version per locale),
+  `/privacy`, `/terms`. No SSR adapter, no `run_worker_first`; asset requests
+  never invoke Worker code.
 - Locales: English at `/`, Amharic at `/am/`, `hreflang` + `x-default`.
 - Consumes design tokens/utilities from `packages/ui`; no React components
   unless an interactive island is ever needed.
 
-## 5. Frontend — dashboard (Next.js static)
+## 5. Frontend — dashboard (Next.js 16 App Router on Vercel)
 
-- Next.js with `output: 'export'` — **no server runtime, no SSR, no Server
-  Actions, no middleware**. `[locale]` segment (`en`/`am`) pre-rendered via
-  `generateStaticParams`; detail views use query params (`?id=`) per
-  `docs/screens.md`.
-- **TanStack Query** for server state (API-asleep, stale-while-revalidate,
-  retry behavior per screens.md state inventory).
-- **Better Auth client** for GitHub OAuth session handling; the Nest API
-  remains the security boundary (ADR-0003/0004).
+- **Next.js 16 (≥ 16.3) App Router on Vercel Hobby**, Partial Prerendering via
+  Cache Components: `cacheComponents: true` + `partialPrefetching: true`.
+  Node.js runtime only — no `runtime` segment export (Cache Components rejects
+  it). The static shell is a neutral full-screen loader with no sidebar,
+  header, nav, or data, served from Vercel's CDN for fast TTFB.
+- **Auth-gated app shell:** inside a Suspense hole, the dashboard forwards the
+  session cookie to `GET /auth/get-session` on the Nest API (`maxDuration` set
+  to cover Render's ~1-minute cold wake). Valid sessions render the app shell
+  (sidebar, header, nav) at request time; missing/invalid/expired sessions
+  redirect to `/sign-in?returnTo=`. Layout persistence means client-side
+  navigation does not remount the shell. Nest's `SessionGuard` remains the
+  security boundary.
+- **`proxy.ts`:** optimistic cookie-presence only (no API call) — missing
+  session cookie redirects to `/sign-in?returnTo=`; matcher excludes
+  `/sign-in` and `_next/*`. Requires Better Auth cross-subdomain cookies on
+  `.signet.yonatanem.com` (`advanced.crossSubDomainCookies`) and matching
+  `trustedOrigins`/CORS (ADR-0003/0004/0009).
+- **Routing:** `[locale]` (`en`/`am`) is primed with `generateStaticParams`;
+  detail views are dynamic `[id]` segments rendered at request time with
+  `params` read inside Suspense (`/endpoints/[id]`, `/events/[id]`,
+  `/deliveries/[id]`, Demo equivalents). `/` → `/en` is a Next.js redirect.
+- **Data fetching split:** **TanStack Query** (client) for mutable or
+  user-specific data needing invalidation (API-asleep, stale-while-revalidate,
+  retry behavior per screens.md state inventory); **request-time RSC holes**
+  for stable session-scoped data (no `use cache`; `router.refresh()` after
+  mutations if needed); **`use cache` + `cacheLife` TTL** only for shared,
+  non-user-specific data from a session-less source (e.g. public read-only
+  Demo endpoint; no `cookies()`/`headers()` inside; `cacheTag` deferred).
+- **Better Auth client** for GitHub OAuth sign-in; the Nest API remains the
+  security boundary (ADR-0003/0004).
 - Typed API access via `packages/api-client`: `openapi-fetch` with types
   generated from the Nest OpenAPI spec, regenerated in CI with drift check.
   `docs/api.md` is the human contract the spec must match.
@@ -73,13 +100,13 @@ the API may take ~1 minute to wake on the Render free tier (QStash's
 
 ## 6. Styling & components (`packages/ui`)
 
-| Concern | Choice |
-|---|---|
-| CSS framework | Tailwind CSS v4 (CSS-first `@theme`, fed by DESIGN.md CSS variables) |
-| Components | shadcn/ui pattern — Radix-based primitives as owned code in `packages/ui` |
-| Icons | Lucide |
+| Concern          | Choice                                                                                        |
+| ---------------- | --------------------------------------------------------------------------------------------- |
+| CSS framework    | Tailwind CSS v4 (CSS-first `@theme`, fed by DESIGN.md CSS variables)                          |
+| Components       | shadcn/ui pattern — Radix-based primitives as owned code in `packages/ui`                     |
+| Icons            | Lucide                                                                                        |
 | Elevation/radius | DESIGN.md rules only: 1px `$line` + tint step, sharp radius lane `0/2/4/8/16/999`, no shadows |
-| Fonts | **Self-hosted, no Google Fonts runtime calls** (see below) |
+| Fonts            | **Self-hosted, no Google Fonts runtime calls** (see below)                                    |
 
 Fonts (per `design/DESIGN.md` §3): DM Sans, DM Mono, Rubik Mono One via
 Fontsource packages; Habesha Serif (Ge'ez display) and Weldba/Waldba
@@ -102,7 +129,7 @@ TTFs in `design/`, so mixed Latin/Ge'ez lines fall back per-script inside
 
 | Concern | Choice | Notes |
 |---|---|---|
-| Authentication | Better Auth + Drizzle adapter, GitHub OAuth only | ADR-0003; email/password and Supabase Auth are not used |
+| Authentication | Better Auth + Drizzle adapter, GitHub OAuth only | ADR-0003; email/password and Supabase Auth are not used; session cookie scoped to `.signet.yonatanem.com` for the dashboard gate (ADR-0009) |
 | Database | Postgres via Supabase | Session pooler URL for GitHub Actions (ADR-0007) |
 | ORM / migrations | Drizzle ORM + Drizzle Kit; migrations committed in `apps/api` | CI drift check: `drizzle-kit generate` must produce no diff |
 | DB driver | postgres.js | Bun-friendly, ESM |
@@ -148,7 +175,7 @@ SDK-only (§17).
 
 Environment variables: Zod-validated schema per app (`src/env.ts`), fail-fast
 at boot; committed `.env.example` files with no real values; real secrets
-only in Render / Cloudflare / GitHub secret stores. No paid secrets manager
+only in Render / Cloudflare / Vercel / GitHub secret stores. No paid secrets manager
 (Doppler/Infisical not adopted).
 
 ## 11. Code quality
@@ -192,9 +219,13 @@ job (§14) → Playwright smoke. Nx/GitHub Actions cache for build outputs.
 
 | Target | Mechanism |
 |---|---|
-| Landing + dashboard → Cloudflare Pages | GitHub Actions via Wrangler on merge to `main`; per-PR preview deployments |
+| Landing → Cloudflare Workers (static assets) | GitHub Actions via Wrangler on merge to `main`; production only, no PR previews |
+| Dashboard → Vercel (Hobby) | GitHub Actions via Vercel CLI on merge to `main` with `VERCEL_TOKEN` secret; production only, no PR previews |
 | API → Render | Committed `render.yaml` Blueprint, auto-deploy on `main` only; no PR previews (single free service) |
 | DB migrations | Run from the deploy job against Supabase session pooler **before** the Render deploy triggers |
+
+Deploys run only on `main` after required CI checks; v1 has no PR preview
+deployments or staging environment.
 
 ## 14. Security gates
 
@@ -218,9 +249,10 @@ job (§14) → Playwright smoke. Nx/GitHub Actions cache for build outputs.
 ## 16. Observability
 
 - Pino structured JSON logs in NestJS, correlated by request ID
-  (`X-Request-Id` per `docs/api.md`); Render/Cloudflare native log drains.
+  (`X-Request-Id` per `docs/api.md`); Render/Cloudflare/Vercel native logs
+  (Vercel Hobby retains 1 hour).
 - `/health` + `/ready` on the API.
-- Dashboard: error boundaries + console capture (screens.md states).
+- Dashboard: error boundaries + console capture + Vercel runtime logs (screens.md states).
 - **No Sentry/error tracker initially** — free-tier limits and Event payloads
   are customer data; revisit later behind an env flag with payload scrubbing.
 
@@ -246,8 +278,9 @@ job (§14) → Playwright smoke. Nx/GitHub Actions cache for build outputs.
 
 | Service | Used for | Tier constraint |
 |---|---|---|
-| GitHub | Repo, Actions CI + nightly, CodeQL, Renovate, Releases | Public repo assumed (ADR-0007 premise; free Actions/CodeQL) |
-| Cloudflare Pages | Landing + dashboard hosting, preview deploys, `_redirects` for `/` → `/en` | Free |
+| GitHub | Repo, Actions CI + nightly + prod deploys, CodeQL, Renovate, Releases | Public repo assumed (ADR-0007 premise; free Actions/CodeQL) |
+| Cloudflare Workers | Landing static assets hosting | Free; static asset requests free and unlimited; no Worker script invoked |
+| Vercel | Dashboard Next.js 16 PPR hosting (CDN shell + request-time holes) | Hobby free (personal hobby project); 300s max function duration; 1M function invocations/mo, 4 CPU-hrs active, 100 GB transfer, 1h logs |
 | Render | NestJS API + worker (single service, sleeps) | Free; ~1 min cold wake covered by QStash timeout |
 | Supabase | Managed Postgres only (no Supabase Auth) | Free; nightly maintenance connection prevents pausing |
 | Upstash | QStash (1,000 msgs/day, 7-day max delay, 1 MB msgs) + Redis | Free |
@@ -263,13 +296,20 @@ job (§14) → Playwright smoke. Nx/GitHub Actions cache for build outputs.
 2. **Dependency audit:** if `bun audit` misses transitive advisories during
    scaffold verification, CI switches to OSV-Scanner — same high/critical
    gate, different scanner.
+3. **Dashboard PPR on Vercel:** at scaffold, prove cross-subdomain Better
+   Auth cookie accepted on the `app.` origin, proxy cookie-presence redirect,
+   Suspense auth hole redirecting forged/expired sessions before app chrome
+   renders, `use cache` TTL on a session-less Demo source, and an explicit
+   `maxDuration` on a server-fetched hole surviving Render's cold wake.
+   Failure reopens ADR-0009.
 
 ## 20. Explicitly not adopted (day zero)
 
 Nx Cloud · Nx generators · ESLint/Prettier (fallback only, §11) · Sentry ·
 Changesets for internal packages (SDK-only adoption, §17) · coverage % gate ·
 Doppler/Infisical · devcontainer · Google Fonts runtime requests ·
-Supabase Auth · Fastify · paid always-on hosting.
+Supabase Auth · Fastify · paid always-on hosting ·
+PR preview deployments / staging · Vercel Pro.
 
 **Deferred decisions:** dashboard forms library (first form slice) ·
 error-tracking choice · coverage thresholds ·
@@ -279,7 +319,10 @@ logo/favicon/OG assets and any dark-mode variant (`design/DESIGN.md` §8–9).
 
 - Public GitHub repository (per ADR-0007); if the repo goes private,
   Actions minutes, CodeQL, and Renovate economics must be revisited.
+- Vercel runs on the free Hobby plan for this personal hobby project; if that
+  stops fitting, revisit ADR-0009 rather than upgrading.
 - Free-tier limits in §18 remain binding for v1 (ADR-0005 plan limits are
   product behavior, not just infra).
-- Exact versions pinned at scaffold time; this file is updated in the same
-  commit whenever any choice above changes.
+- Exact versions pinned at scaffold time (Next.js must be ≥ 16.3 for
+  `partialPrefetching`); this file is updated in the same commit whenever any
+  choice above changes.

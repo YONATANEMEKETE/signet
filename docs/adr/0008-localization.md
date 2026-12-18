@@ -2,10 +2,10 @@
 
 Signet ships in English (`en`, default and fallback) and Amharic (`am`). Localization covers the landing, the dashboard, and the human-readable text in API responses. Machine-readable values never change with locale.
 
-**Locale selection** is per surface and never an account setting, so it works with static hosting and adds no schema:
+**Locale selection** is per surface and never an account setting, so it works across surfaces and adds no schema:
 
 - Landing: English at `/`, Amharic at `/am/`, with `hreflang` alternates and `x-default` pointing at English.
-- Dashboard: always prefixed, `/en/...` and `/am/...`. A Cloudflare `_redirects` file sends `/` to `/en`. The locale toggle rewrites the prefix and remembers the choice in `localStorage`; a direct URL wins.
+- Dashboard: always prefixed, `/en/...` and `/am/...`. Next.js redirects `/` to `/en`. The locale toggle rewrites the prefix and remembers the choice in `localStorage`; a direct URL wins.
 - API: the `Accept-Language` header, parsed with q-values. `am` and `am-ET` map to `am`; `en` and `en-*` map to `en`; no header, `*`, or no match maps to `en`. No geo-IP guessing.
 - Dashboard requests to `/dashboard` send the active UI locale so error messages match the screen.
 
@@ -19,6 +19,6 @@ Signet ships in English (`en`, default and fallback) and Amharic (`am`). Localiz
 
 Core domain nouns stay in Latin script inside Amharic prose (Workspace, Endpoint, Event, Delivery, Attempt), matching the API and the dashboard. Amharic copy is drafted by the agent and reviewed by the user, a native speaker, before launch.
 
-**Considered Options**: a server-side locale on the User row (needs a schema change, a session lookup, and defeats static export); a `?lang=` query parameter (ugly links, no clean `hreflang`); locale-by-subdomain (more DNS and certificates for two languages); IP-based language detection (wrong for travelers and VPNs); translating stored Attempt messages (drifts, breaks logs, and mixes presentation into data).
+**Considered Options**: a server-side locale on the User row (needs a schema change and a session lookup); a `?lang=` query parameter (ugly links, no clean `hreflang`); locale-by-subdomain (more DNS and certificates for two languages); IP-based language detection (wrong for travelers and VPNs); translating stored Attempt messages (drifts, breaks logs, and mixes presentation into data).
 
-**Consequences**: every user-facing string goes through a catalog; a key-parity test fails CI when `am` is missing a key. The dashboard gets a `[locale]` segment with `generateStaticParams` and still uses `output: 'export'`; all internal links go through a locale-aware path helper. The design system must ship an Ethiopic face (Noto Sans Ethiopic or equivalent) with taller line-height than the Latin body face. Both languages are left-to-right, so v1 has no RTL work. Additional locales, RTL, the Ethiopian calendar, localized webhook payloads, and localized OpenAPI descriptions are deferred.
+**Consequences**: every user-facing string goes through a catalog; a key-parity test fails CI when `am` is missing a key. The dashboard gets a `[locale]` segment with `generateStaticParams` (locales only; detail routes are dynamic `[id]` segments, ADR-0009); all internal links go through a locale-aware path helper. The design system must ship an Ethiopic face (Noto Sans Ethiopic or equivalent) with taller line-height than the Latin body face. Both languages are left-to-right, so v1 has no RTL work. Additional locales, RTL, the Ethiopian calendar, localized webhook payloads, and localized OpenAPI descriptions are deferred.

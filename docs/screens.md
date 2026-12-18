@@ -5,15 +5,15 @@ Status: settled for v1. This is the route map the design system is built against
 ## Rules
 
 - Landing is public; English is unprefixed (`/`), Amharic is `/am/...`.
-- Dashboard and Demo are locale-prefixed: `/en/...` and `/am/...`. Cloudflare `_redirects` sends `/` to `/en`.
-- The dashboard is a static Next.js export. Detail screens use query parameters (`?id=`), never dynamic path segments.
-- Signed-out users reach only `/sign-in`; every other dashboard route redirects there with `returnTo`.
+- Dashboard and Demo are locale-prefixed: `/en/...` and `/am/...`; Next.js redirects `/` to `/en`.
+- The dashboard is a Next.js App Router PPR app on Vercel. The static shell is a neutral full-screen loader with no app chrome; sidebar, header, and navigation render inside a Suspense hole only after session validation. Detail screens use dynamic `[id]` segments rendered at request time.
+- Signed-out or expired sessions reach only `/sign-in`; every other dashboard route redirects there with `returnTo` after session validation.
 - One Workspace per User, created on first sign-in. There is no workspace creation, selection, or onboarding screen.
 - Demo is read-only except Replay, lives under `/demo`, and requires sign-in so Replay can be limited per session.
 - Destructive or quota-consuming actions use dialogs. Everything else is a page or an inline state.
 - Read-only mode hides actions; it does not render disabled buttons.
 
-## Landing (Astro, public)
+## Landing (Astro static on Workers, public)
 
 | Route | Screen | Purpose |
 |---|---|---|
@@ -26,7 +26,7 @@ Status: settled for v1. This is the route map the design system is built against
 
 `/changelog` is a content collection: one file per version per Locale, so v1.1 is a new entry, not a layout change. No RSS in v1.
 
-## Dashboard (Next.js static, authenticated)
+## Dashboard (Next.js PPR on Vercel, authenticated)
 
 | Route | Screen | Contents |
 |---|---|---|
@@ -34,26 +34,26 @@ Status: settled for v1. This is the route map the design system is built against
 | `/` | Overview | Usage snapshot, recent Deliveries, getting-started checklist, Endpoint health |
 | `/endpoints` | Endpoints | List, status, verification badge, quota state |
 | `/endpoints/new` | New Endpoint | Full-page form; SSRF and validation errors inline |
-| `/endpoints?id=` | Endpoint detail | URL, subscriptions, secret reveal, verification, recent Deliveries, edit, disable, delete |
+| `/endpoints/[id]` | Endpoint detail | URL, subscriptions, secret reveal, verification, recent Deliveries, edit, disable, delete |
 | `/events` | Events | List, filter by type |
-| `/events?id=` | Event detail | Payload and fan-out Deliveries |
+| `/events/[id]` | Event detail | Payload and fan-out Deliveries |
 | `/deliveries` | Deliveries | Global list, filters by status, Endpoint, Event |
-| `/deliveries?id=` | Delivery detail | Attempt timeline, request and response, Replay |
+| `/deliveries/[id]` | Delivery detail | Attempt timeline, request and response, Replay |
 | `/usage` | Usage | Deliveries, Attempts, storage, retention |
 | `/api-key` | API key | Generate, reveal once, regenerate, last used |
 | `/settings` | Settings | Workspace name, account, sign out |
-| `*` | 404 | In-shell, not Cloudflare's |
+| `*` | 404 | In-shell, not the host's default |
 
 Navigation: Overview, Endpoints, Events, Deliveries, Usage, API key. Settings lives in the account menu.
 
-## Demo (Next.js static, read-only)
+## Demo (Next.js PPR on Vercel, read-only)
 
 | Route | Screen |
 |---|---|
 | `/demo` | Seven scenario cards; each explains what it proves and links to its Delivery |
-| `/demo/deliveries` + `?id=` | Shared list and detail templates |
-| `/demo/endpoints` + `?id=` | Includes disabled and unverified states |
-| `/demo/events?id=` | Payload behind a scenario |
+| `/demo/deliveries` + `/demo/deliveries/[id]` | Shared list and detail templates |
+| `/demo/endpoints` + `/demo/endpoints/[id]` | Includes disabled and unverified states |
+| `/demo/events/[id]` | Payload behind a scenario |
 
 Demo has its own shell: Scenarios, Deliveries, Endpoints, plus Exit demo. No Usage, API key, or Settings. A persistent banner names the Demo workspace and offers Replay.
 
@@ -65,11 +65,11 @@ Demo has its own shell: Scenarios, Deliveries, Endpoints, plus Exit demo. No Usa
 
 Cross-cutting:
 
-- Session check: full-shell skeleton, then render or redirect.
+- Session check: neutral full-screen loader (no app chrome), then render the app shell or redirect.
 - API asleep: persistent banner, “Waking the API, up to a minute,” with Retry; auto-retry once.
 - Session expired: `401` redirects to sign-in with `returnTo`.
 - `5xx`: inline error with Retry; keep stale data visible.
-- Not found: in-shell 404 for unknown `?id=`.
+- Not found: in-shell 404 for unknown IDs.
 - Loading: layout-matched skeletons for lists and detail headers; no full-page spinners.
 
 Per screen:
